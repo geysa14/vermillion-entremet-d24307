@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planner Devocional · 71 Dias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN TOKENS — DARK LUXURY PALETTE
+   ============================================================ */
+:root {
+  /* Backgrounds */
+  --bg:       #080611;
+  --bg-2:     #0F0C1C;
+  --bg-3:     #171229;
+  --bg-4:     #201B35;
+  --bg-card:  rgba(20,16,36,0.82);
+  --bg-glass: rgba(255,255,255,0.035);
+
+  /* Repurpose legacy vars for compatibility */
+  --ivory:   #080611;
+  --ivory-d: #0F0C1C;
+  --white:   #13101F;
+
+  /* Gold system */
+  --gold:    #C9A84C;
+  --gold-l:  #DEB96A;
+  --gold-p:  rgba(201,168,76,0.16);
+  --gold-pp: rgba(201,168,76,0.08);
+  --gold-grad: linear-gradient(135deg,#8B6914,#C9A84C 40%,#F0D870 65%,#C9A84C);
+
+  /* Text */
+  --text:   #EDE5D5;
+  --text-m: #A89880;
+  --text-l: #5C5048;
+
+  /* Borders */
+  --border:   rgba(201,168,76,0.18);
+  --border-g: rgba(201,168,76,0.32);
+  --border-s: rgba(255,255,255,0.06);
+
+  /* Sage */
+  --sage:   #7DAA96;
+  --sage-p: rgba(125,170,150,0.14);
+
+  /* Shadows */
+  --shadow:      0 4px 32px rgba(0,0,0,0.55);
+  --shadow-l:    0 16px 64px rgba(0,0,0,0.75);
+  --shadow-gold: 0 4px 24px rgba(201,168,76,0.22);
+
+  /* Layout */
+  --sw:   280px;
+  --rad:  16px;
+  --rad-s:10px;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 15% 20%, rgba(100,60,200,0.12) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 50% at 85% 80%, rgba(201,168,76,0.07) 0%,transparent 60%);
+}
+
+h1,h2,h3,h4{font-family:'Playfair Display',serif}
+blockquote{font-family:'Cormorant Garamond',serif}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg-2)}
+::-webkit-scrollbar-thumb{background:rgba(201,168,76,0.3);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+
+/* Page-load animation */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to  {opacity:1;transform:translateY(0)}
+}
+@keyframes shimmer{
+  0%  {background-position:-400px 0}
+  100%{background-position:400px 0}
+}
+@keyframes glowPulse{
+  0%,100%{box-shadow:0 0 12px rgba(201,168,76,0.2)}
+  50%    {box-shadow:0 0 28px rgba(201,168,76,0.45)}
+}
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+#sidebar{
+  position:fixed;left:0;top:0;bottom:0;width:var(--sw);
+  background:linear-gradient(180deg, rgba(15,12,28,0.98) 0%, rgba(8,6,17,0.98) 100%);
+  border-right:1px solid var(--border);
+  overflow-y:auto;z-index:100;transition:transform .3s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;
+  backdrop-filter:blur(20px);
+  box-shadow:4px 0 40px rgba(0,0,0,0.6);
+}
+#sidebar.closed{transform:translateX(-100%)}
+
+.sb-head{
+  padding:32px 24px 20px;
+  background:linear-gradient(160deg,rgba(201,168,76,0.08),rgba(201,168,76,0.02));
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
+  position:relative;
+  overflow:hidden;
+}
+.sb-head::before{
+  content:'';position:absolute;
+  top:-40px;right:-40px;
+  width:120px;height:120px;
+  background:radial-gradient(circle,rgba(201,168,76,0.15) 0%,transparent 70%);
+  pointer-events:none;
+}
+
+.sb-eyebrow{
+  font-size:9px;letter-spacing:.45em;text-transform:uppercase;
+  background:var(--gold-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;font-weight:600;margin-bottom:8px;
+}
+.sb-title{font-size:20px;font-weight:600;color:var(--text);line-height:1.15;font-family:'Playfair Display',serif}
+.sb-sub{font-size:11px;color:var(--text-l);margin-top:5px;letter-spacing:.06em}
+
+.sb-prog{padding:16px 24px;border-bottom:1px solid var(--border-s)}
+.sb-prog-label{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-l);margin-bottom:8px}
+.sb-prog-bar{
+  height:3px;background:rgba(255,255,255,0.06);border-radius:2px;overflow:hidden;
+}
+.sb-prog-fill{
+  height:100%;
+  background:var(--gold-grad);
+  background-size:200% 100%;
+  border-radius:2px;transition:width .8s cubic-bezier(.4,0,.2,1);
+  animation:shimmer 2.4s infinite linear;
+}
+.sb-prog-pct{font-size:10px;color:var(--text-l);text-align:right;margin-top:5px}
+
+.nav-sec{padding:14px 0 0}
+.nav-sec-title{
+  font-size:8px;letter-spacing:.3em;text-transform:uppercase;
+  color:rgba(201,168,76,0.45);padding:0 24px 7px;font-weight:600;
+}
+.ni{
+  display:flex;align-items:center;gap:10px;padding:9px 24px;cursor:pointer;
+  transition:all .2s ease;font-size:12.5px;color:var(--text-m);
+  border-left:2px solid transparent;user-select:none;
+  position:relative;
+}
+.ni::after{
+  content:'';position:absolute;inset:0;opacity:0;
+  background:linear-gradient(90deg,rgba(201,168,76,0.06),transparent);
+  transition:opacity .2s;
+}
+.ni:hover{color:var(--text)}
+.ni:hover::after{opacity:1}
+.ni.active{
+  background:rgba(201,168,76,0.06);
+  color:var(--gold-l);
+  border-left-color:var(--gold);
+  font-weight:500;
+}
+.ni .ic{font-size:13px;width:18px;text-align:center;flex-shrink:0}
+
+.days-toggle{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:9px 24px;cursor:pointer;font-size:12.5px;color:var(--text-m);
+  font-weight:500;transition:all .2s;user-select:none;
+}
+.days-toggle:hover{color:var(--gold-l);background:rgba(201,168,76,0.04)}
+.days-toggle .arr{font-size:9px;transition:transform .3s;color:var(--text-l)}
+.days-toggle.open .arr{transform:rotate(90deg)}
+
+.week-group{display:none}
+.week-group.open{display:block}
+.wg-title{
+  padding:5px 24px 3px 36px;font-size:9px;color:var(--text-l);
+  letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:color .15s;
+}
+.wg-title:hover{color:var(--gold)}
+.di{
+  padding:5px 24px 5px 48px;font-size:11.5px;color:var(--text-l);
+  cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:6px;
+}
+.di:hover{color:var(--text-m);background:rgba(255,255,255,0.02)}
+.di.active{color:var(--gold-l);background:rgba(201,168,76,0.07)}
+.di.done::after{content:'✓';font-size:9px;color:var(--sage);margin-left:auto}
+
+/* ============================================================
+   TOGGLE BTN (MOBILE)
+   ============================================================ */
+#toggle-btn{
+  position:fixed;top:16px;left:16px;z-index:200;
+  background:rgba(15,12,28,0.9);
+  border:1px solid var(--border);border-radius:10px;
+  width:40px;height:40px;display:none;align-items:center;justify-content:center;
+  cursor:pointer;box-shadow:var(--shadow);font-size:17px;color:var(--gold);
+  backdrop-filter:blur(12px);transition:all .2s;
+}
+#toggle-btn:hover{border-color:var(--gold);box-shadow:var(--shadow-gold)}
+
+/* ============================================================
+   OVERLAY
+   ============================================================ */
+#overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99;backdrop-filter:blur(4px)}
+#overlay.on{display:block}
+
+/* ============================================================
+   MAIN CONTENT
+   ============================================================ */
+#main{margin-left:var(--sw);min-height:100vh;transition:margin-left .3s cubic-bezier(.4,0,.2,1)}
+.page{
+  max-width:780px;margin:0 auto;padding:56px 36px 80px;
+  animation:fadeUp .45s ease both;
+}
+
+/* ============================================================
+   COVER PAGE
+   ============================================================ */
+.cover{
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;
+  min-height:100vh;padding:60px 36px;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 30%,rgba(201,168,76,0.1) 0%,transparent 65%),
+    radial-gradient(ellipse 80% 80% at 30% 70%,rgba(80,40,160,0.14) 0%,transparent 60%);
+  position:relative;overflow:hidden;
+}
+.cover::before{
+  content:'';position:absolute;
+  top:8%;left:50%;transform:translateX(-50%);
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(201,168,76,0.06) 0%,transparent 65%);
+  pointer-events:none;
+}
+
+.cover-orn{
+  width:80px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:0 auto 28px;position:relative;
+}
+.cover-orn::before,.cover-orn::after{
+  content:'◆';font-size:5px;color:var(--gold);position:absolute;top:-4px;
+}
+.cover-orn::before{left:-8px}
+.cover-orn::after{right:-8px}
+
+.cover-label{
+  font-size:9px;letter-spacing:.55em;text-transform:uppercase;
+  background:var(--gold-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;font-weight:600;margin-bottom:22px;
+}
+.cover-title{
+  font-size:clamp(52px,10vw,88px);font-weight:400;
+  color:var(--text);line-height:1.02;margin-bottom:8px;
+  font-family:'Playfair Display',serif;
+}
+.cover-title em{
+  font-style:italic;
+  background:var(--gold-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.cover-sub{
+  font-size:clamp(13px,2.5vw,17px);font-weight:300;
+  color:var(--text-m);margin-bottom:40px;letter-spacing:.08em;
+}
+
+.cover-div{display:flex;align-items:center;gap:16px;margin:24px auto;width:300px}
+.cover-div-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-l),transparent)}
+.cover-div-star{color:var(--gold);font-size:12px}
+
+.cover-badge{
+  display:inline-flex;align-items:center;gap:14px;
+  padding:14px 30px;
+  border:1px solid rgba(201,168,76,0.35);
+  border-radius:100px;margin-bottom:36px;
+  background:rgba(201,168,76,0.06);
+  backdrop-filter:blur(8px);
+  box-shadow:0 0 30px rgba(201,168,76,0.1),inset 0 1px 0 rgba(255,255,255,0.05);
+  transition:all .3s;
+}
+.cover-badge:hover{box-shadow:var(--shadow-gold),inset 0 1px 0 rgba(255,255,255,0.05)}
+.cover-badge-n{
+  font-size:42px;font-weight:600;line-height:1;
+  font-family:'Playfair Display',serif;
+  background:var(--gold-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.cover-badge-t{font-size:10px;color:var(--text-l);letter-spacing:.14em;text-transform:uppercase;text-align:left}
+
+.cover-quote{
+  font-size:18px;font-style:italic;color:var(--text-m);
+  max-width:400px;margin:0 auto 10px;line-height:1.7;
+  font-family:'Cormorant Garamond',serif;
+}
+.cover-quote-ref{font-size:11px;letter-spacing:.14em;color:var(--text-l);text-transform:uppercase}
+
+.cover-field{
+  margin-top:48px;border-top:1px solid var(--border-s);
+  padding-top:30px;width:280px;
+}
+.cover-field label{
+  font-size:9px;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--text-l);display:block;margin-bottom:10px;
+}
+.cover-field input{
+  width:100%;border:none;
+  border-bottom:1px solid rgba(201,168,76,0.3);
+  background:transparent;text-align:center;
+  font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--text);
+  padding:8px 0;outline:none;transition:border-color .3s;
+}
+.cover-field input::placeholder{color:var(--text-l);font-style:italic}
+.cover-field input:focus{border-bottom-color:var(--gold)}
+
+/* Primary Button */
+.btn-primary{
+  display:inline-flex;align-items:center;gap:10px;margin-top:30px;
+  padding:14px 36px;
+  background:var(--gold-grad);
+  background-size:200% 100%;
+  color:#0B0914;border:none;
+  border-radius:100px;font-family:'DM Sans',sans-serif;
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  font-weight:600;cursor:pointer;transition:all .35s ease;
+  box-shadow:0 4px 20px rgba(201,168,76,0.3);
+  position:relative;overflow:hidden;
+}
+.btn-primary::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,0.2) 50%,transparent 100%);
+  transform:translateX(-100%);transition:transform .5s ease;
+}
+.btn-primary:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 32px rgba(201,168,76,0.45);
+  background-position:100% 0;
+}
+.btn-primary:hover::after{transform:translateX(100%)}
+.btn-primary:active{transform:translateY(-1px)}
+
+/* ============================================================
+   PAGE HEADERS
+   ============================================================ */
+.pg-head{margin-bottom:40px;padding-bottom:24px;border-bottom:1px solid var(--border-s)}
+.pg-eyebrow{
+  font-size:9px;letter-spacing:.4em;text-transform:uppercase;
+  background:var(--gold-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;font-weight:600;margin-bottom:10px;
+}
+.pg-title{
+  font-size:clamp(28px,5vw,44px);font-weight:500;
+  color:var(--text);line-height:1.15;
+  font-family:'Playfair Display',serif;
+}
+.pg-intro{font-size:14px;color:var(--text-m);line-height:1.85;margin-top:14px}
+
+/* ============================================================
+   CARDS — GLASSMORPHISM
+   ============================================================ */
+.card{
+  background:var(--bg-card);
+  border:1px solid var(--border-s);
+  border-radius:var(--rad);
+  padding:24px;margin-bottom:20px;
+  backdrop-filter:blur(12px);
+  transition:border-color .25s, box-shadow .25s, transform .25s;
+  box-shadow:var(--shadow);
+}
+.card:hover{
+  border-color:rgba(201,168,76,0.2);
+  box-shadow:var(--shadow-l);
+  transform:translateY(-1px);
+}
+.card-gold{
+  border-color:rgba(201,168,76,0.28);
+  border-left:3px solid var(--gold);
+  background:linear-gradient(135deg,rgba(201,168,76,0.06),var(--bg-card));
+}
+.card-sage{
+  border-left:3px solid var(--sage);
+  background:linear-gradient(135deg,rgba(125,170,150,0.08),var(--bg-card));
+}
+.card-title{
+  font-size:17px;font-weight:600;color:var(--text);margin-bottom:12px;
+  font-family:'Playfair Display',serif;
+}
+.card-text{font-size:13.5px;color:var(--text-m);line-height:1.8}
+
+/* ============================================================
+   SAFETY BOX
+   ============================================================ */
+.safety{
+  background:linear-gradient(135deg,rgba(201,168,76,0.07),rgba(201,168,76,0.03));
+  border:1px solid rgba(201,168,76,0.3);
+  border-left:4px solid var(--gold);
+  border-radius:var(--rad);padding:22px 24px;margin-bottom:24px;
+}
+.safety-title{
+  font-size:9px;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--gold-l);font-weight:600;margin-bottom:9px;
+}
+.safety p{font-size:13px;color:var(--text-m);line-height:1.8}
+
+/* ============================================================
+   FIELDS / TEXTAREA
+   ============================================================ */
+.field-grp{margin-bottom:24px}
+.field-lbl{
+  display:flex;align-items:center;gap:8px;
+  font-size:9px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--text-l);font-weight:600;margin-bottom:10px;
+}
+
+textarea,.txt-input{
+  width:100%;
+  background:rgba(255,255,255,0.028);
+  border:1px solid var(--border-s);
+  border-radius:var(--rad-s);
+  padding:14px 16px;
+  font-family:'DM Sans',sans-serif;font-size:13.5px;
+  color:var(--text);line-height:1.65;resize:vertical;
+  transition:border-color .25s,box-shadow .25s,background .25s;
+  outline:none;
+  backdrop-filter:blur(6px);
+}
+textarea{min-height:90px}
+textarea:focus,.txt-input:focus{
+  border-color:rgba(201,168,76,0.4);
+  background:rgba(255,255,255,0.045);
+  box-shadow:0 0 0 3px rgba(201,168,76,0.08);
+}
+textarea::placeholder,.txt-input::placeholder{color:var(--text-l)}
+
+/* ============================================================
+   CHECKLIST
+   ============================================================ */
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.ck-item{
+  display:flex;align-items:center;gap:12px;padding:13px 16px;
+  background:rgba(255,255,255,0.025);
+  border:1px solid var(--border-s);border-radius:var(--rad-s);
+  cursor:pointer;transition:all .22s;user-select:none;
+  backdrop-filter:blur(6px);
+}
+.ck-item:hover{border-color:rgba(201,168,76,0.3);background:rgba(201,168,76,0.06)}
+.ck-item.on{
+  background:rgba(125,170,150,0.1);
+  border-color:rgba(125,170,150,0.4);
+  box-shadow:0 0 12px rgba(125,170,150,0.1);
+}
+.ck-box{
+  width:20px;height:20px;
+  border:2px solid var(--border-s);border-radius:6px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:all .22s;font-size:11px;
+}
+.ck-item.on .ck-box{background:var(--sage);border-color:var(--sage);color:#fff}
+.ck-label{font-size:12.5px;color:var(--text-m)}
+
+/* ============================================================
+   SCALES
+   ============================================================ */
+.scales-grid{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.scale-row{display:flex;align-items:center;gap:16px}
+.scale-name{font-size:12.5px;color:var(--text-m);min-width:140px}
+.scale-btns{display:flex;gap:6px}
+.sc-btn{
+  width:38px;height:38px;
+  border:1.5px solid var(--border-s);border-radius:9px;
+  background:rgba(255,255,255,0.025);
+  cursor:pointer;font-size:12px;color:var(--text-l);
+  transition:all .2s;font-family:'DM Sans',sans-serif;
+}
+.sc-btn:hover{border-color:rgba(201,168,76,0.45);color:var(--gold)}
+.sc-btn.sel{
+  background:var(--gold-grad);border-color:var(--gold);
+  color:#0B0914;font-weight:700;
+  box-shadow:0 2px 12px rgba(201,168,76,0.35);
+}
+
+/* ============================================================
+   DAY HERO
+   ============================================================ */
+.day-hero{
+  background:linear-gradient(135deg,rgba(20,16,36,0.9) 0%,rgba(12,9,22,0.9) 100%);
+  border:1px solid var(--border);
+  border-radius:22px;padding:36px;margin-bottom:32px;
+  position:relative;overflow:hidden;
+  backdrop-filter:blur(16px);
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,0.05);
+}
+.day-hero::before{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:180px;height:180px;
+  background:radial-gradient(circle,rgba(201,168,76,0.14) 0%,transparent 70%);
+  pointer-events:none;
+}
+.day-hero::after{
+  content:'';position:absolute;bottom:-40px;left:-40px;
+  width:120px;height:120px;
+  background:radial-gradient(circle,rgba(100,60,200,0.1) 0%,transparent 70%);
+  pointer-events:none;
+}
+
+.day-week-badge{
+  font-size:9px;letter-spacing:.24em;text-transform:uppercase;
+  background:var(--gold-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;font-weight:600;margin-bottom:14px;
+  position:relative;z-index:1;
+}
+.day-num-bg{
+  position:absolute;top:20px;right:36px;
+  font-size:80px;font-weight:400;
+  background:var(--gold-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;opacity:.15;
+  font-family:'Playfair Display',serif;line-height:1;
+  pointer-events:none;z-index:0;
+}
+.day-title-main{
+  font-size:32px;font-weight:500;color:var(--text);
+  margin-bottom:24px;line-height:1.2;
+  position:relative;z-index:1;
+  font-family:'Playfair Display',serif;
+}
+
+.verse-card{
+  background:rgba(201,168,76,0.06);
+  border-left:3px solid var(--gold);
+  border-radius:0 12px 12px 0;
+  padding:16px 20px;margin-bottom:18px;
+  position:relative;z-index:1;
+  transition:background .25s;
+}
+.verse-card:hover{background:rgba(201,168,76,0.1)}
+.verse-ref{
+  font-size:9px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--gold-l);font-weight:600;display:block;margin-bottom:6px;
+}
+.verse-ctx{font-size:15px;font-style:italic;color:var(--text-m);line-height:1.6;font-family:'Cormorant Garamond',serif}
+
+.dev-phrase{
+  font-size:20px;font-style:italic;color:var(--text);
+  line-height:1.6;margin:24px 0 0;
+  position:relative;padding-left:24px;z-index:1;
+  font-family:'Cormorant Garamond',serif;
+}
+.dev-phrase::before{
+  content:'"';font-size:60px;
+  background:var(--gold-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  font-family:'Playfair Display',serif;
+  position:absolute;left:-6px;top:-20px;line-height:1;opacity:0.7;
+}
+
+.obj-card{
+  background:rgba(125,170,150,0.08);
+  border:1px solid rgba(125,170,150,0.25);
+  border-radius:var(--rad-s);padding:16px 20px;margin-top:20px;
+  position:relative;z-index:1;
+  transition:all .25s;
+}
+.obj-card:hover{background:rgba(125,170,150,0.12);border-color:rgba(125,170,150,0.35)}
+.obj-label{
+  font-size:8px;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--sage);font-weight:600;margin-bottom:7px;
+  display:flex;align-items:center;gap:6px;
+}
+.obj-text{font-size:13px;color:var(--text-m);line-height:1.7}
+
+/* ============================================================
+   FIELDS GRID
+   ============================================================ */
+.fields-grid{display:grid;gap:20px;margin-bottom:28px}
+
+/* ============================================================
+   DIVIDER
+   ============================================================ */
+.div-section{display:flex;align-items:center;gap:16px;margin:32px 0}
+.div-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.25),transparent)}
+.div-icon{color:var(--gold-l);font-size:12px;opacity:0.6}
+
+/* ============================================================
+   SECTION HEADS
+   ============================================================ */
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-head h3{
+  font-size:21px;font-weight:500;color:var(--text);
+  font-family:'Playfair Display',serif;
+}
+.sec-badge{
+  background:rgba(201,168,76,0.12);
+  color:var(--gold-l);
+  font-size:9px;letter-spacing:.12em;
+  padding:4px 12px;border-radius:100px;
+  text-transform:uppercase;
+  border:1px solid rgba(201,168,76,0.2);
+}
+
+/* ============================================================
+   DAY NAVIGATION
+   ============================================================ */
+.day-nav{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:40px;padding-top:24px;border-top:1px solid var(--border-s);
+}
+.day-nav-btn{
+  display:flex;align-items:center;gap:8px;padding:10px 22px;
+  border:1px solid var(--border-s);border-radius:100px;
+  background:rgba(255,255,255,0.025);
+  cursor:pointer;font-family:'DM Sans',sans-serif;
+  font-size:12px;color:var(--text-m);transition:all .22s;
+  backdrop-filter:blur(6px);
+}
+.day-nav-btn:hover{border-color:var(--gold);color:var(--gold);box-shadow:0 0 12px rgba(201,168,76,0.15)}
+.day-nav-btn:disabled{opacity:.25;cursor:default;pointer-events:none}
+.day-nav-ctr{font-size:13px;color:var(--text-l);font-family:'DM Sans',sans-serif}
+
+/* ============================================================
+   PRAYER LIST
+   ============================================================ */
+.prayer-add{display:flex;gap:10px;margin-bottom:18px}
+.prayer-add .txt-input{flex:1}
+.btn-add{
+  padding:12px 20px;
+  background:var(--gold-grad);
+  background-size:200%;
+  color:#0B0914;border:none;border-radius:var(--rad-s);
+  cursor:pointer;font-size:20px;font-weight:600;
+  transition:all .25s;box-shadow:0 2px 12px rgba(201,168,76,0.3);
+}
+.btn-add:hover{transform:scale(1.05);box-shadow:0 4px 20px rgba(201,168,76,0.45)}
+
+.prayer-list{display:flex;flex-direction:column;gap:8px}
+.prayer-item{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:14px 16px;
+  background:rgba(255,255,255,0.025);
+  border:1px solid var(--border-s);
+  border-radius:var(--rad-s);
+  transition:all .22s;backdrop-filter:blur(6px);
+}
+.prayer-item:hover{border-color:rgba(201,168,76,0.2);background:rgba(255,255,255,0.038)}
+.prayer-item.answered{
+  background:rgba(125,170,150,0.08);
+  border-color:rgba(125,170,150,0.3);opacity:.7;
+}
+.pr-ck{
+  width:22px;height:22px;
+  border:2px solid var(--border-s);
+  border-radius:50%;flex-shrink:0;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;transition:all .22s;margin-top:1px;
+}
+.prayer-item.answered .pr-ck{background:var(--sage);border-color:var(--sage);color:#fff}
+.pr-text{flex:1;font-size:13.5px;color:var(--text-m);line-height:1.55}
+.pr-del{
+  color:var(--text-l);cursor:pointer;font-size:15px;
+  padding:2px 5px;border-radius:5px;transition:all .2s;line-height:1;
+}
+.pr-del:hover{color:#E05858;background:rgba(224,88,88,0.12)}
+
+/* ============================================================
+   OVERVIEW GRID
+   ============================================================ */
+.ov-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:16px}
+.ov-cell{
+  aspect-ratio:1;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:500;
+  border:1px solid var(--border-s);
+  background:rgba(255,255,255,0.022);
+  cursor:pointer;transition:all .22s;color:var(--text-l);
+  backdrop-filter:blur(4px);
+}
+.ov-cell:hover{
+  border-color:rgba(201,168,76,0.4);
+  background:rgba(201,168,76,0.1);
+  color:var(--gold-l);
+  transform:scale(1.08);
+}
+.ov-cell.done{
+  background:rgba(201,168,76,0.1);
+  border-color:rgba(201,168,76,0.35);
+  color:var(--gold-l);
+}
+.ov-cell.cur{
+  background:var(--gold-grad);
+  border-color:var(--gold);
+  color:#0B0914;font-weight:700;
+  box-shadow:0 2px 14px rgba(201,168,76,0.4);
+  animation:glowPulse 2.5s infinite;
+}
+
+/* ============================================================
+   STATS ROW
+   ============================================================ */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}
+.stat-card{
+  background:var(--bg-card);
+  border:1px solid var(--border-s);
+  border-radius:var(--rad);padding:22px;text-align:center;
+  backdrop-filter:blur(12px);
+  transition:all .25s;box-shadow:var(--shadow);
+}
+.stat-card:hover{border-color:rgba(201,168,76,0.25);transform:translateY(-2px)}
+.stat-n{
+  font-size:44px;font-weight:500;line-height:1;
+  font-family:'Playfair Display',serif;
+  background:var(--gold-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.stat-lbl{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-l);margin-top:6px}
+
+/* ============================================================
+   HABIT TRACKER
+   ============================================================ */
+.hab-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.hab-table{border-collapse:collapse;width:100%;min-width:500px}
+.hab-table th{
+  font-size:9px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--text-l);padding:8px 4px;text-align:center;
+  border-bottom:1px solid var(--border-s);font-weight:500;
+}
+.hab-table th:first-child{text-align:left;min-width:170px}
+.hab-table td{
+  padding:6px 4px;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  text-align:center;
+}
+.hab-table td:first-child{
+  text-align:left;font-size:12px;color:var(--text-m);padding-left:0;
+}
+.hc{
+  width:27px;height:27px;
+  border:1px solid var(--border-s);border-radius:7px;
+  margin:0 auto;cursor:pointer;
+  transition:all .18s;
+  background:rgba(255,255,255,0.022);
+  display:flex;align-items:center;justify-content:center;font-size:11px;
+}
+.hc:hover{border-color:rgba(201,168,76,0.4);background:rgba(201,168,76,0.08)}
+.hc.on{
+  background:var(--gold-grad);
+  border-color:var(--gold);
+  color:#0B0914;font-weight:700;
+  box-shadow:0 2px 8px rgba(201,168,76,0.3);
+}
+
+/* ============================================================
+   STEPS LIST
+   ============================================================ */
+.steps-list{counter-reset:steps;display:flex;flex-direction:column;gap:16px}
+.step-item{
+  display:flex;gap:16px;align-items:flex-start;
+  padding:20px 24px;
+  background:var(--bg-card);
+  border:1px solid var(--border-s);border-radius:var(--rad);
+  counter-increment:steps;
+  backdrop-filter:blur(12px);
+  transition:all .25s;box-shadow:var(--shadow);
+}
+.step-item:hover{border-color:rgba(201,168,76,0.2);transform:translateX(4px)}
+.step-item::before{
+  content:counter(steps);
+  font-family:'Playfair Display',serif;
+  font-size:38px;font-weight:400;
+  background:var(--gold-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;opacity:.6;
+  line-height:1;flex-shrink:0;min-width:38px;
+}
+.step-body h4{font-size:14px;font-weight:600;color:var(--text);margin-bottom:6px}
+.step-body p{font-size:12.5px;color:var(--text-m);line-height:1.7}
+
+/* ============================================================
+   WEEKLY REVIEW
+   ============================================================ */
+.wk-hero{
+  background:linear-gradient(135deg,rgba(201,168,76,0.08),rgba(20,16,36,0.8));
+  border:1px solid var(--border);
+  border-radius:20px;padding:28px;margin-bottom:28px;text-align:center;
+  backdrop-filter:blur(16px);
+  box-shadow:var(--shadow);
+}
+.wk-hero h2{
+  font-size:30px;font-weight:500;color:var(--text);
+  font-family:'Playfair Display',serif;
+}
+.wk-hero p{font-size:13.5px;color:var(--text-m);margin-top:8px}
+
+.wk-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px}
+.wk-tab{
+  padding:8px 16px;
+  border:1px solid var(--border-s);
+  border-radius:100px;font-size:11.5px;color:var(--text-m);
+  cursor:pointer;transition:all .22s;
+  background:rgba(255,255,255,0.022);
+  backdrop-filter:blur(6px);
+}
+.wk-tab:hover{border-color:rgba(201,168,76,0.3);color:var(--gold-l)}
+.wk-tab.on{
+  background:var(--gold-grad);border-color:var(--gold);
+  color:#0B0914;font-weight:600;
+  box-shadow:0 2px 12px rgba(201,168,76,0.3);
+}
+
+/* ============================================================
+   FINAL PAGES
+   ============================================================ */
+.orn-text{
+  text-align:center;color:var(--gold-l);
+  font-size:16px;letter-spacing:.6em;margin:20px 0;opacity:.5;
+}
+.highlight-box{
+  background:linear-gradient(135deg,rgba(201,168,76,0.07),rgba(20,16,36,0.8));
+  border:1px solid var(--border);border-radius:var(--rad);
+  padding:28px;text-align:center;margin:28px 0;
+  backdrop-filter:blur(12px);box-shadow:var(--shadow);
+}
+.highlight-box h2{
+  font-size:26px;color:var(--text);margin-bottom:10px;
+  font-family:'Playfair Display',serif;
+}
+.highlight-box p{font-size:13.5px;color:var(--text-m);line-height:1.8}
+
+/* ============================================================
+   RESPONSIVE — MOBILE
+   ============================================================ */
+@media(max-width:768px){
+  #sidebar{transform:translateX(-100%)}
+  #sidebar.open{transform:translateX(0)}
+  #toggle-btn{display:flex}
+  #main{margin-left:0}
+  .page{padding:68px 18px 64px}
+  .day-hero{padding:22px}
+  .day-num-bg{font-size:56px;top:16px;right:20px}
+  .checklist{grid-template-columns:1fr}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .scale-row{flex-direction:column;align-items:flex-start}
+  .scale-name{min-width:unset}
+  .ov-grid{grid-template-columns:repeat(5,1fr)}
+  .cover{padding:80px 20px 64px}
+  .cover-title{font-size:clamp(44px,12vw,64px)}
+}
+@media(max-width:480px){.stats-row{grid-template-columns:1fr}}
+
+/* Print */
+@media print{
+  #sidebar,#toggle-btn,.day-nav,#overlay{display:none!important}
+  #main{margin-left:0!important}
+  .page{padding:20px!important}
+  body{background:#fff!important;color:#000!important}
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sb-head">
+    <div class="sb-eyebrow">Planner Devocional</div>
+    <div class="sb-title">71 Dias com Deus</div>
+    <div class="sb-sub">Consagração · Estudo · Oração</div>
+  </div>
+  <div class="sb-prog">
+    <div class="sb-prog-label">Progresso Geral</div>
+    <div class="sb-prog-bar"><div class="sb-prog-fill" id="prog-fill" style="width:0%"></div></div>
+    <div class="sb-prog-pct" id="prog-text">0 de 71 dias</div>
+  </div>
+  <div id="nav-links"></div>
+</nav>
+
+<!-- OVERLAY MOBILE -->
+<div id="overlay"></div>
+
+<!-- TOGGLE BTN -->
+<button id="toggle-btn" onclick="toggleSidebar()">☰</button>
+
+<!-- MAIN -->
+<div id="main">
+  <div id="app-root"></div>
+</div>
+
+<script>
+// ============================================================
+// DATA: 71 DAYS
+// ============================================================
+const D = [
+  // SEMANA 1 — Preparação e Rendição
+  {d:1,w:1,wt:"Preparação e Rendição",t:"O Início da Jornada",v:"Jeremias 29:11",vc:"Deus declara planos de prosperidade, esperança e futuro para quem o busca",ph:"Toda grande transformação começa no momento em que decidimos buscar a Deus com todo o coração.",ob:"Dedicar conscientemente estes 71 dias a Deus, estabelecendo intenção e expectativa espiritual."},
+  {d:2,w:1,wt:"Preparação e Rendição",t:"Rendição Total",v:"Romanos 12:1",vc:"Somos chamados a apresentar nossa vida como sacrifício vivo e agradável ao Senhor",ph:"Render-se não é perder — é confiar que há uma mão maior guiando cada passo do caminho.",ob:"Identificar ao menos uma área da vida que precisa ser entregue mais plenamente a Deus."},
+  {d:3,w:1,wt:"Preparação e Rendição",t:"Silêncio e Escuta",v:"1 Reis 19:12",vc:"Deus se manifestou a Elias não no vento ou no fogo, mas numa voz mansa e delicada",ph:"Em meio ao barulho do mundo, Deus ainda fala — mas é preciso silenciar para ouvir.",ob:"Praticar ao menos 10 minutos de silêncio intencional e receptivo diante de Deus."},
+  {d:4,w:1,wt:"Preparação e Rendição",t:"Preparando o Coração",v:"Joel 2:12-13",vc:"Deus convida ao arrependimento genuíno, rasgando o coração e não apenas as vestes",ph:"O coração preparado é terreno fértil onde a Palavra de Deus produz fruto duradouro.",ob:"Fazer uma reflexão honesta sobre o estado do coração e pedir a Deus que o prepare."},
+  {d:5,w:1,wt:"Preparação e Rendição",t:"Quebrando Barreiras",v:"Salmos 51:10",vc:"Davi clama por um coração puro e um espírito firme e renovado dentro de si",ph:"As barreiras que nos separam de Deus quase sempre estão dentro de nós — e Ele tem poder para removê-las.",ob:"Identificar um obstáculo interno (medo, orgulho, mágoa) e trazê-lo em oração ao Senhor."},
+  {d:6,w:1,wt:"Preparação e Rendição",t:"A Escolha Diária",v:"Josué 24:15",vc:"Josué desafia o povo a escolher a quem servirá, declarando sua própria escolha por Deus",ph:"Cada manhã é uma nova oportunidade de escolher a quem daremos nosso coração e nossa lealdade.",ob:"Fazer uma escolha consciente e declarar em voz alta a quem você servirá neste dia."},
+  {d:7,w:1,wt:"Preparação e Rendição",t:"Misericórdias Renovadas",v:"Lamentações 3:22-23",vc:"As misericórdias do Senhor não têm fim e se renovam a cada manhã, pois grande é Sua fidelidade",ph:"O Deus que sustentou ontem é o mesmo que nos espera hoje — e amanhã, novamente Ele estará lá.",ob:"Fazer a primeira revisão semanal e celebrar cada avanço, por menor que pareça."},
+  // SEMANA 2 — Fé e Confiança
+  {d:8,w:2,wt:"Fé e Confiança",t:"A Essência da Fé",v:"Hebreus 11:1",vc:"A fé é a certeza daquilo que se espera e a convicção do que ainda não se vê",ph:"Fé não é a ausência de perguntas — é a escolha de confiar mesmo quando as respostas ainda não chegaram.",ob:"Escrever três áreas onde sua fé precisa crescer e comprometer-se a orar sobre elas."},
+  {d:9,w:2,wt:"Fé e Confiança",t:"Confiar sem Ver",v:"Provérbios 3:5-6",vc:"Confie no Senhor de todo o coração e não se apoie no próprio entendimento",ph:"Confiar em Deus com todo o coração significa soltar o controle que, de qualquer forma, nunca foi nosso.",ob:"Praticar a oração de entrega: 'Senhor, confio mais em Ti do que no meu próprio entendimento.'"},
+  {d:10,w:2,wt:"Fé e Confiança",t:"Fé em Ação",v:"Tiago 2:17",vc:"A fé sem obras, por si mesma, se não tiver frutos, é morta",ph:"A fé viva sempre encontra expressão — em decisões corajosas, atos de amor e obediência.",ob:"Identificar uma ação concreta de fé que você tem adiado e dar o primeiro passo hoje."},
+  {d:11,w:2,wt:"Fé e Confiança",t:"Quando a Fé Vacila",v:"Marcos 9:24",vc:"O pai clama a Jesus: 'Eu creio! Ajuda a minha incredulidade!'",ph:"Deus não rejeita a fé imperfeita — Ele a recebe, acolhe e fortalece com Sua própria fidelidade.",ob:"Ser honesto com Deus sobre suas dúvidas, apresentando-as em oração em vez de silenciá-las."},
+  {d:12,w:2,wt:"Fé e Confiança",t:"Fé que Move Montanhas",v:"Mateus 17:20",vc:"Jesus ensina que mesmo uma fé pequena como grão de mostarda pode mover montanhas",ph:"A questão não é o tamanho da nossa fé, mas o tamanho do Deus em quem depositamos essa fé.",ob:"Orar com autoridade sobre uma 'montanha' específica em sua vida, declarando a Palavra."},
+  {d:13,w:2,wt:"Fé e Confiança",t:"Testemunhos que Fortalecem",v:"Salmos 77:11",vc:"'Lembrarei das obras do Senhor' — o salmista fortalece a fé ao recordar o agir de Deus",ph:"Recordar o que Deus já fez é combustível para confiar Nele com o que ainda está por vir.",ob:"Escrever pelo menos três testemunhos pessoais da fidelidade de Deus em sua vida."},
+  {d:14,w:2,wt:"Fé e Confiança",t:"Andando pela Fé",v:"2 Coríntios 5:7",vc:"Caminhamos pela fé e não pelo que se vê com os olhos",ph:"Cada passo de fé no escuro é uma declaração de que acreditamos haver Alguém sustentando o chão.",ob:"Fazer a revisão da segunda semana e celebrar os momentos em que escolheu confiar."},
+  // SEMANA 3 — Oração Profunda
+  {d:15,w:3,wt:"Oração Profunda",t:"A Arte de Orar",v:"Lucas 11:1",vc:"Os discípulos pedem a Jesus que os ensine a orar, assim como João ensinou os seus",ph:"Oração não é técnica a dominar, mas relacionamento a aprofundar — uma conversa que transforma.",ob:"Adotar uma estrutura de oração: adoração, gratidão, confissão, intercessão e petição."},
+  {d:16,w:3,wt:"Oração Profunda",t:"Oração e Adoração",v:"Salmos 100:4",vc:"Entrai pelos portões com ações de graças e pelos átrios com hinos de louvor",ph:"Quando a adoração precede a petição, o coração chega diante de Deus já transformado.",ob:"Começar o tempo de oração com ao menos cinco minutos dedicados apenas à adoração."},
+  {d:17,w:3,wt:"Oração Profunda",t:"O Dom da Intercessão",v:"Ezequiel 22:30",vc:"Deus busca alguém que se ponha na brecha e interceda pelo povo",ph:"Interceder é um ato sagrado — é de joelhos que mudamos o rumo de vidas que ainda não conhecemos.",ob:"Criar uma lista de intercessão com ao menos cinco pessoas para orar diariamente."},
+  {d:18,w:3,wt:"Oração Profunda",t:"Oração com Fé",v:"Marcos 11:24",vc:"Jesus ensina que tudo que pedirmos em oração acreditando, receberemos",ph:"Orar com fé é apresentar pedidos com a certeza de que Deus é bom e tem autoridade para responder.",ob:"Escolher um pedido específico e orar por ele com fé declarada, sem ansiedade."},
+  {d:19,w:3,wt:"Oração Profunda",t:"No Silêncio de Deus",v:"Salmos 22:2",vc:"O salmista clama a Deus de dia e à noite sem encontrar descanso imediato",ph:"O silêncio de Deus não é ausência de Deus — às vezes Ele aguarda que o clamor nos leve mais fundo.",ob:"Refletir sobre um momento em que Deus pareceu silencioso e o que aprendeu naquele período."},
+  {d:20,w:3,wt:"Oração Profunda",t:"Perseverança na Oração",v:"Lucas 18:1",vc:"Jesus conta a parábola da viúva para ensinar que devemos orar sempre e não desistir",ph:"Persistir na oração não é convencer Deus — é permitir que o processo de orar nos transforme.",ob:"Relembrar um pedido abandonado na oração e retomá-lo com renovada confiança."},
+  {d:21,w:3,wt:"Oração Profunda",t:"A Paz que Guarda",v:"Filipenses 4:6-7",vc:"Paulo exorta a não andar ansioso por nada, mas em tudo apresentar os pedidos a Deus",ph:"A oração não elimina as circunstâncias difíceis, mas coloca a paz de Deus como sentinela sobre o coração.",ob:"Fazer a revisão da terceira semana e registrar orações que foram respondidas."},
+  // SEMANA 4 — A Palavra de Deus
+  {d:22,w:4,wt:"A Palavra de Deus",t:"A Bíblia como Alimento",v:"Mateus 4:4",vc:"Jesus declara que o homem não vive só de pão, mas de toda Palavra que procede de Deus",ph:"Assim como o corpo faminto busca o alimento, a alma cultivada aprende a anseiar pela Palavra.",ob:"Estabelecer um tempo fixo de leitura bíblica nestes 71 dias — e iniciar hoje."},
+  {d:23,w:4,wt:"A Palavra de Deus",t:"Meditação na Palavra",v:"Salmos 1:2-3",vc:"O homem bem-aventurado medita na lei do Senhor de dia e de noite e frutifica em tudo",ph:"Meditar é mastigar devagar o que lemos até que o sabor da Palavra entre mais fundo no espírito.",ob:"Escolher um versículo hoje e meditá-lo durante todo o dia, levando-o na mente e no coração."},
+  {d:24,w:4,wt:"A Palavra de Deus",t:"A Palavra que Transforma",v:"Hebreus 4:12",vc:"A Palavra de Deus é viva, eficaz e mais penetrante do que qualquer espada de dois gumes",ph:"A Palavra não foi dada apenas para ser lida, mas para entrar fundo e transformar o que há dentro.",ob:"Pedir ao Espírito Santo que revele uma área da vida que precisa ser transformada pela Palavra."},
+  {d:25,w:4,wt:"A Palavra de Deus",t:"Promessas que Sustentam",v:"2 Pedro 1:4",vc:"Deus nos concedeu suas preciosas e mui grandes promessas para nos tornarmos participantes da natureza divina",ph:"As promessas de Deus não são palavras ao vento — são fundamentos sobre os quais se constrói uma vida.",ob:"Criar uma lista de promessas bíblicas específicas para seu momento de vida atual."},
+  {d:26,w:4,wt:"A Palavra de Deus",t:"Luz para o Caminho",v:"Salmos 119:105",vc:"A Palavra de Deus é lâmpada para os pés e luz para o caminho do salmista",ph:"Em um mundo cheio de vozes confusas, a Palavra ilumina o próximo passo com clareza e segurança.",ob:"Buscar na Bíblia orientação específica para uma decisão ou dúvida atual em sua vida."},
+  {d:27,w:4,wt:"A Palavra de Deus",t:"Guardar no Coração",v:"Salmos 119:11",vc:"O salmista esconde a Palavra no coração para não pecar contra Deus",ph:"Memorizar a Palavra não é exercício religioso — é guardar um tesouro que nenhuma circunstância tira.",ob:"Memorizar um versículo completo hoje e recitá-lo ao longo do dia em momentos diferentes."},
+  {d:28,w:4,wt:"A Palavra de Deus",t:"Toda Escritura é Inspirada",v:"2 Timóteo 3:16-17",vc:"Toda a Escritura é inspirada por Deus e útil para ensinar, repreender, corrigir e instruir",ph:"A Bíblia não é apenas um livro de história — é a voz viva de Deus falando ao coração hoje.",ob:"Fazer a revisão da quarta semana e registrar a passagem que mais tocou seu coração."},
+  // SEMANA 5 — Identidade em Cristo
+  {d:29,w:5,wt:"Identidade em Cristo",t:"Nova Criatura",v:"2 Coríntios 5:17",vc:"Se alguém está em Cristo, é nova criatura — as coisas velhas passaram e tudo se fez novo",ph:"A nova criatura em Cristo não é uma versão melhorada da antiga — é uma identidade completamente nova.",ob:"Listar cinco aspectos da velha identidade que você escolhe conscientemente abandonar."},
+  {d:30,w:5,wt:"Identidade em Cristo",t:"Filho(a) Amado(a)",v:"1 João 3:1",vc:"Vede que amor nos concedeu o Pai, que sejamos chamados filhos de Deus",ph:"Você não precisa conquistar o amor do Pai — você já o tem, plenamente, desde antes de tudo.",ob:"Meditar na identidade de filho(a) amado(a) e rejeitar toda voz que diga o contrário."},
+  {d:31,w:5,wt:"Identidade em Cristo",t:"Livre das Correntes",v:"João 8:36",vc:"Se o Filho vos libertar, sereis verdadeiramente livres",ph:"A liberdade que Cristo oferece não é apenas jurídica — é uma transformação profunda de dentro para fora.",ob:"Identificar uma 'corrente' emocional ou espiritual que ainda limita e orar pela liberdade."},
+  {d:32,w:5,wt:"Identidade em Cristo",t:"Eleito e Chamado",v:"1 Pedro 2:9",vc:"Sois geração eleita, real sacerdócio, nação santa, povo adquirido por Deus",ph:"Você não é um acidente na história — é uma escolha deliberada e amorosa de Deus.",ob:"Declarar em voz alta sua identidade em Cristo baseada na Palavra, não nas circunstâncias."},
+  {d:33,w:5,wt:"Identidade em Cristo",t:"Feito(a) com Propósito",v:"Efésios 2:10",vc:"Somos criação de Deus, criados em Cristo Jesus para as boas obras que preparou de antemão",ph:"Sua existência não é aleatória — há um propósito inscrito em você que antecede sua própria história.",ob:"Refletir sobre dons, talentos e experiências que revelam o propósito de Deus para sua vida."},
+  {d:34,w:5,wt:"Identidade em Cristo",t:"Herdeiro(a) das Promessas",v:"Gálatas 3:29",vc:"Se sois de Cristo, então sois descendência de Abraão e herdeiros conforme a promessa",ph:"Como herdeiros, não pedimos a Deus como mendigos — recebemos como filhos confiantes.",ob:"Estudar as bênçãos abrahâmicas e declarar sua herança espiritual com fé e gratidão."},
+  {d:35,w:5,wt:"Identidade em Cristo",t:"Mais que Vencedor(a)",v:"Romanos 8:37",vc:"Em todas essas coisas somos mais que vencedores por meio daquele que nos amou",ph:"A vitória em Cristo não é ausência de batalha, mas a garantia de que saímos dela transformados.",ob:"Fazer a revisão da quinta semana e celebrar os avanços em sua identidade em Cristo."},
+  // SEMANA 6 — Graça e Perdão
+  {d:36,w:6,wt:"Graça e Perdão",t:"A Graça que me Alcançou",v:"Efésios 2:8-9",vc:"Pela graça sois salvos mediante a fé, e isto não vem de vós, é dom de Deus",ph:"A graça não é fraqueza disfarçada — é o poder de Deus tornando possível o que nenhum esforço alcança.",ob:"Meditar no significado da graça e escrever o que ela representa em sua história pessoal."},
+  {d:37,w:6,wt:"Graça e Perdão",t:"Perdão para Si Mesmo",v:"1 João 1:9",vc:"Se confessarmos nossos pecados, Ele é fiel e justo para nos perdoar e purificar",ph:"O perdão que recebemos de Deus precisa se tornar o perdão que nos concedemos a nós mesmos.",ob:"Identificar algo que você ainda não se perdoou e entregar essa culpa ao Pai em oração."},
+  {d:38,w:6,wt:"Graça e Perdão",t:"A Decisão de Perdoar",v:"Mateus 6:14-15",vc:"Jesus ensina que se perdoarmos as ofensas dos outros, o Pai celestial também nos perdoará",ph:"Perdoar não é dizer que o que foi feito estava certo — é libertar a si mesmo do peso de carregar a ofensa.",ob:"Fazer uma lista de pessoas que precisam receber o seu perdão e iniciar esse processo em oração."},
+  {d:39,w:6,wt:"Graça e Perdão",t:"Misericórdias Infinitas",v:"Lamentações 3:22-23",vc:"As misericórdias do Senhor não têm fim e se renovam a cada manhã com fidelidade",ph:"Cada manhã é um recomeço generoso — a misericórdia de Deus não se esgota com nossas falhas.",ob:"Começar o dia com um ato intencional de gratidão pela misericórdia que se renova."},
+  {d:40,w:6,wt:"Graça e Perdão",t:"Livre da Condenação",v:"Romanos 8:1",vc:"Agora, pois, nenhuma condenação há para os que estão em Cristo Jesus",ph:"A voz da condenação é o inimigo falando — a voz da convicção é o Pai chamando de volta ao caminho.",ob:"Distinguir entre condenação e convicção, e responder a cada uma de forma diferente."},
+  {d:41,w:6,wt:"Graça e Perdão",t:"A Graça Suficiente",v:"2 Coríntios 12:9",vc:"Deus declara que Sua graça é suficiente, pois o Seu poder se aperfeiçoa na fraqueza",ph:"Nossos pontos fracos não são obstáculos para Deus — são espaços onde Seu poder se manifesta.",ob:"Identificar sua maior fraqueza e oferecer a Deus como espaço para Sua graça brilhar."},
+  {d:42,w:6,wt:"Graça e Perdão",t:"Bondosos e Compassivos",v:"Efésios 4:32",vc:"Sede bondosos e compassivos, perdoando-vos mutuamente como Deus vos perdoou em Cristo",ph:"O perdão que recebemos de Deus é o padrão e a fonte do perdão que somos chamados a oferecer.",ob:"Fazer a revisão da sexta semana e avaliar seu progresso no exercício do perdão."},
+  // SEMANA 7 — Propósito e Chamado
+  {d:43,w:7,wt:"Propósito e Chamado",t:"Descobrindo meu Propósito",v:"Efésios 1:11",vc:"Em Cristo fomos escolhidos, predestinados segundo o propósito daquele que faz tudo",ph:"O propósito não é algo que encontramos — é algo que revelamos à medida que caminhamos em obediência.",ob:"Refletir sobre o que move seu coração com paixão e como isso pode servir ao reino de Deus."},
+  {d:44,w:7,wt:"Propósito e Chamado",t:"Os Dons que Recebi",v:"1 Coríntios 12:4-7",vc:"Há diversidade de dons, mas o mesmo Espírito os distribui para o proveito de todos",ph:"Os dons espirituais não foram dados para o nosso conforto — foram dados para servir e edificar.",ob:"Identificar seus dons espirituais e como você tem ou pode exercê-los para servir."},
+  {d:45,w:7,wt:"Propósito e Chamado",t:"Servindo com Excelência",v:"Colossenses 3:23",vc:"Tudo o que fizerdes, fazei-o de todo o coração, como ao Senhor e não aos homens",ph:"Excelência no serviço não é perfeccionismo — é a atitude de fazer tudo como se fosse para Deus.",ob:"Escolher uma área onde servir melhor e fazer isso com excelência e gratidão hoje."},
+  {d:46,w:7,wt:"Propósito e Chamado",t:"Todas as Coisas Cooperam",v:"Romanos 8:28",vc:"Sabemos que todas as coisas cooperam para o bem daqueles que amam a Deus",ph:"Nada é desperdiçado na mão de Deus — até as experiências dolorosas viram matéria-prima do propósito.",ob:"Relembrar uma situação difícil e identificar o bem que Deus extraiu dela."},
+  {d:47,w:7,wt:"Propósito e Chamado",t:"Permanecendo na Videira",v:"João 15:5",vc:"Jesus declara ser a videira; nós, os ramos — separados d'Ele, nada podemos fazer",ph:"Fora da conexão com Cristo, a atividade pode parecer produtiva, mas a fruta duradoura nasce da permanência.",ob:"Avaliar se sua agenda está refletindo a prioridade de permanecer conectado(a) a Cristo."},
+  {d:48,w:7,wt:"Propósito e Chamado",t:"Luz para o Mundo",v:"Mateus 5:14-16",vc:"Jesus chama seus seguidores de luz do mundo, dizendo que a luz não se esconde debaixo do alqueire",ph:"Você foi posicionado(a) exatamente onde está — com sua história, seus dons e sua luz.",ob:"Identificar onde e como você pode ser uma luz hoje, de forma concreta e intencional."},
+  {d:49,w:7,wt:"Propósito e Chamado",t:"A Obra Iniciada",v:"Filipenses 1:6",vc:"Aquele que começou boa obra em vós a completará até ao Dia de Jesus Cristo",ph:"O propósito de Deus para sua vida não depende de sua perfeição — depende da fidelidade d'Ele.",ob:"Fazer a revisão da sétima semana e celebrar os passos dados em direção ao propósito."},
+  // SEMANA 8 — Renovação da Mente
+  {d:50,w:8,wt:"Renovação da Mente",t:"Transformação pela Renovação",v:"Romanos 12:2",vc:"Não vos conformeis com este século, mas transformai-vos pela renovação do vosso entendimento",ph:"A transformação espiritual começa na mente — os pensamentos que habitamos determinam a vida que construímos.",ob:"Listar três padrões de pensamento que precisam ser renovados e buscar a Palavra sobre cada um."},
+  {d:51,w:8,wt:"Renovação da Mente",t:"Pensamentos que Edificam",v:"Filipenses 4:8",vc:"Paulo exorta a meditar em tudo que é verdadeiro, honesto, justo, puro e amável",ph:"Somos guardiões do que permitimos entrar em nossa mente — e o que entra ali governa nosso mundo.",ob:"Fazer um 'inventário mental' e substituir conscientemente um pensamento negativo por uma verdade bíblica."},
+  {d:52,w:8,wt:"Renovação da Mente",t:"Derrubando Fortalezas",v:"2 Coríntios 10:5",vc:"Derribamos argumentos e toda altivez levantada contra o conhecimento de Deus",ph:"Cada pensamento é um candidato — precisamos examiná-lo à luz da Palavra antes de lhe dar moradia.",ob:"Identificar uma crença limitante e confrontá-la com a verdade da Palavra de Deus."},
+  {d:53,w:8,wt:"Renovação da Mente",t:"A Mente de Cristo",v:"1 Coríntios 2:16",vc:"Quem conheceu a mente do Senhor? Mas nós temos a mente de Cristo.",ph:"Ter a mente de Cristo é o maior privilégio do crente — ver a realidade com os olhos do Espírito.",ob:"Perguntar ao Espírito Santo como Cristo pensaria sobre uma situação que tem gerado ansiedade."},
+  {d:54,w:8,wt:"Renovação da Mente",t:"Paz como Sentinela",v:"Filipenses 4:7",vc:"A paz de Deus, que excede todo entendimento, guardará vossos corações e mentes",ph:"A paz de Deus não é ausência de problemas — é uma presença real que guarda o coração por dentro.",ob:"Praticar a 'guarnição da paz': antes de qualquer decisão, verificar se há paz verdadeira dentro."},
+  {d:55,w:8,wt:"Renovação da Mente",t:"Alegria como Força",v:"Neemias 8:10",vc:"A alegria do Senhor é a vossa força — assim Neemias exorta o povo em meio ao luto",ph:"A alegria cristã não é fabricada pelas circunstâncias — nasce da certeza de quem é o nosso Deus.",ob:"Listar dez razões para alegrar-se hoje, independente das circunstâncias ao redor."},
+  {d:56,w:8,wt:"Renovação da Mente",t:"Pensamentos do Alto",v:"Colossenses 3:2",vc:"Paulo exorta a pensar nas coisas lá do alto, não nas que são da terra",ph:"Elevar os pensamentos não é negar a realidade, mas recusar que a realidade terrena seja a única perspectiva.",ob:"Fazer a revisão da oitava semana e registrar como sua mente foi renovada neste período."},
+  // SEMANA 9 — Amor e Comunidade
+  {d:57,w:9,wt:"Amor e Comunidade",t:"Amar como Cristo Amou",v:"João 13:34-35",vc:"Jesus dá um novo mandamento: amar uns aos outros como Ele nos amou — isso nos identificará",ph:"O amor cristão não é um sentimento que esperamos ter — é uma decisão que aprendemos a honrar.",ob:"Identificar uma pessoa difícil de amar e orar pedindo a Deus o amor de Cristo por ela."},
+  {d:58,w:9,wt:"Amor e Comunidade",t:"O Amor que Tudo Suporta",v:"1 Coríntios 13:4-7",vc:"Paulo descreve o amor em ação: paciente, bondoso, que não guarda rancor nem se orgulha",ph:"O amor descrito por Paulo não é poesia — é um desafio cotidiano que vai contra a natureza humana.",ob:"Escolher um atributo do amor de 1 Coríntios 13 e praticá-lo de forma intencional hoje."},
+  {d:59,w:9,wt:"Amor e Comunidade",t:"Amor em Ação",v:"1 João 3:18",vc:"Não amemos de palavra nem de língua, mas em ação e em verdade",ph:"O amor que fica apenas nas palavras é declaração vazia — o amor verdadeiro custa algo de nós.",ob:"Fazer um ato concreto de amor por alguém que precisa, sem esperar reconhecimento."},
+  {d:60,w:9,wt:"Amor e Comunidade",t:"A Riqueza da Comunidade",v:"Hebreus 10:25",vc:"Não deixemos de reunir-nos, mas admoestando uns aos outros com mais fervor",ph:"Somos projetados para a comunidade — crescemos mais, perseveramos melhor e amamos mais fundo juntos.",ob:"Fortalecer um relacionamento espiritual: entrar em contato para encorajar ou orar com alguém."},
+  {d:61,w:9,wt:"Amor e Comunidade",t:"A Arte da Reconciliação",v:"Mateus 18:15",vc:"Jesus ensina o processo de restauração fraternal quando há ofensa entre irmãos",ph:"A reconciliação exige humildade de ambos os lados — mas quem a busca primeiro demonstra maturidade.",ob:"Refletir se há algum relacionamento que precisa de reconciliação e dar o primeiro passo."},
+  {d:62,w:9,wt:"Amor e Comunidade",t:"Levando os Fardos",v:"Gálatas 6:2",vc:"Levai os fardos uns dos outros e assim cumprireis a lei de Cristo",ph:"Comunidade cristã madura não é lugar de perfeição — é lugar de carga compartilhada e graça estendida.",ob:"Oferecer suporte prático a alguém que está carregando um peso pesado nesta semana."},
+  {d:63,w:9,wt:"Amor e Comunidade",t:"Amamos porque Ele Amou Primeiro",v:"1 João 4:19",vc:"Nós o amamos porque ele nos amou primeiro — o amor sempre é resposta ao amor de Deus",ph:"Nossa capacidade de amar não nasce de nós — nasce do amor com que fomos amados e que nos enche.",ob:"Fazer a revisão da nona semana e refletir sobre como o amor tem crescido em você."},
+  // SEMANA 10 — Perseverança e Esperança
+  {d:64,w:10,wt:"Perseverança e Esperança",t:"A Prova da Fé",v:"Tiago 1:3-4",vc:"A provação da fé produz perseverança, e a perseverança leva à obra completa e íntegra",ph:"As dificuldades no caminho não nos desviam do destino — elas nos preparam para chegar nele.",ob:"Identificar uma provação atual e buscar o que Deus está produzindo através dela."},
+  {d:65,w:10,wt:"Perseverança e Esperança",t:"Esperança que não Envergonha",v:"Romanos 5:5",vc:"A esperança não decepciona, porque o amor de Deus foi derramado em nossos corações",ph:"Esperança cristã não é otimismo ingênuo — é certeza fundamentada no caráter imutável de Deus.",ob:"Escrever três esperanças fundamentadas na Palavra de Deus para sua vida e seu futuro."},
+  {d:66,w:10,wt:"Perseverança e Esperança",t:"Glória que está por Vir",v:"2 Coríntios 4:17",vc:"O momentâneo peso das tribulações produz para nós um peso eterno de glória muito maior",ph:"A perspectiva eterna muda tudo — o que nos parece insuportável é leve diante do que nos aguarda.",ob:"Praticar 'ver com olhos eternos' em uma situação que tem pesado no coração."},
+  {d:67,w:10,wt:"Perseverança e Esperança",t:"Renovando as Forças",v:"Isaías 40:31",vc:"Os que esperam no Senhor renovam as suas forças, voam como águias e correm sem se cansar",ph:"Há um cansaço que o sono não cura e só a espera quieta no Senhor sabe renovar.",ob:"Praticar a 'espera ativa' no Senhor — descanso confiante em Sua fidelidade, não passividade."},
+  {d:68,w:10,wt:"Perseverança e Esperança",t:"Tudo Posso em Cristo",v:"Filipenses 4:13",vc:"Paulo declara que pode tudo mediante aquele que o fortalece — não por conta própria",ph:"'Tudo posso' não é arrogância — é a confissão humilde de que, em Cristo, somos mais que nossos limites.",ob:"Enfrentar algo que parecia impossível declarando em fé que Cristo é sua força."},
+  {d:69,w:10,wt:"Perseverança e Esperança",t:"Firmes e Inabaláveis",v:"1 Coríntios 15:58",vc:"Paulo exorta a sermos firmes e inabaláveis, sempre abundantes na obra do Senhor",ph:"Firme não significa inflexível — é ter raízes tão profundas que a tempestade não arranca a árvore.",ob:"Avaliar suas raízes espirituais neste período e o que fortalecer para o futuro."},
+  {d:70,w:10,wt:"Perseverança e Esperança",t:"Gratidão em Tudo",v:"1 Tessalonicenses 5:18",vc:"Em tudo dai graças, porque esta é a vontade de Deus em Cristo Jesus para convosco",ph:"Gratidão não é ignorar a dor — é escolher enxergar a mão de Deus mesmo onde ela não é óbvia.",ob:"Fazer um diário de gratidão com pelo menos dez itens, incluindo situações difíceis."},
+  // DIA 71 — Celebração
+  {d:71,w:11,wt:"Celebração e Novo Começo",t:"Você Chegou",v:"Filipenses 1:6",vc:"Aquele que começou boa obra em vós a completará até ao Dia de Jesus Cristo",ph:"Chegar ao fim não é o término da jornada — é a prova de que você tem o que é preciso para continuar.",ob:"Celebrar este dia com gratidão, registrar os aprendizados e declarar fé para o próximo capítulo."},
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let state = {};
+let currentPage = 'cover';
+let currentDay = 1;
+let currentWeek = 1;
+let daysOpen = false;
+
+function loadState(){try{state=JSON.parse(localStorage.getItem('planner71_v2')||'{}')}catch{state={}}}
+function saveState(){try{localStorage.setItem('planner71_v2',JSON.stringify(state))}catch{}}
+function g(k){return state[k]??''}
+function s(k,v){state[k]=v;saveState();updateProgress()}
+
+// ============================================================
+// PROGRESS
+// ============================================================
+function getCompletedDays(){
+  let n=0;
+  for(let i=1;i<=71;i++){
+    const checks=['reading','prayer','study','reflection','gratitude'];
+    if(checks.some(c=>g(`d${i}_ck_${c}`)===true||g(`d${i}_ck_${c}`)==='true')) n++;
+  }
+  return n;
+}
+
+function updateProgress(){
+  const n=getCompletedDays();
+  const pct=Math.round(n/71*100);
+  const el=document.getElementById('prog-fill');
+  const tx=document.getElementById('prog-text');
+  if(el)el.style.width=pct+'%';
+  if(tx)tx.textContent=`${n} de 71 dias`;
+  document.querySelectorAll('.di').forEach(el=>{
+    const dn=parseInt(el.dataset.day);
+    if(!dn)return;
+    el.classList.toggle('done',isDayDone(dn));
+  });
+}
+
+function isDayDone(n){
+  const checks=['reading','prayer','study','reflection','gratitude'];
+  return checks.some(c=>g(`d${n}_ck_${c}`)===true||g(`d${n}_ck_${c}`)==='true');
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function navigate(page, param){
+  currentPage=page;
+  if(page==='day'&&param)currentDay=param;
+  if(page==='weekly'&&param)currentWeek=param;
+  render();
+  updateNav();
+  window.scrollTo(0,0);
+  if(window.innerWidth<=768){closeSidebar()}
+}
+
+function updateNav(){
+  document.querySelectorAll('.ni').forEach(el=>{
+    el.classList.toggle('active',el.dataset.page===currentPage&&!el.dataset.day&&!el.dataset.week);
+  });
+  document.querySelectorAll('.di').forEach(el=>{
+    el.classList.toggle('active',currentPage==='day'&&el.dataset.day==currentDay);
+  });
+}
+
+function toggleSidebar(){
+  const sb=document.getElementById('sidebar');
+  const ov=document.getElementById('overlay');
+  const isOpen=sb.classList.contains('open');
+  if(isOpen){closeSidebar()}else{sb.classList.add('open');ov.classList.add('on')}
+}
+
+function closeSidebar(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('on');
+}
+
+function toggleDays(){
+  daysOpen=!daysOpen;
+  const el=document.querySelector('.days-toggle');
+  if(el)el.classList.toggle('open',daysOpen);
+  document.querySelectorAll('.week-group').forEach(wg=>wg.classList.toggle('open',daysOpen));
+}
+
+// ============================================================
+// SIDEBAR BUILD
+// ============================================================
+function buildSidebar(){
+  const weeks=[
+    {n:1,days:[1,2,3,4,5,6,7],theme:"Preparação e Rendição"},
+    {n:2,days:[8,9,10,11,12,13,14],theme:"Fé e Confiança"},
+    {n:3,days:[15,16,17,18,19,20,21],theme:"Oração Profunda"},
+    {n:4,days:[22,23,24,25,26,27,28],theme:"A Palavra de Deus"},
+    {n:5,days:[29,30,31,32,33,34,35],theme:"Identidade em Cristo"},
+    {n:6,days:[36,37,38,39,40,41,42],theme:"Graça e Perdão"},
+    {n:7,days:[43,44,45,46,47,48,49],theme:"Propósito e Chamado"},
+    {n:8,days:[50,51,52,53,54,55,56],theme:"Renovação da Mente"},
+    {n:9,days:[57,58,59,60,61,62,63],theme:"Amor e Comunidade"},
+    {n:10,days:[64,65,66,67,68,69,70],theme:"Perseverança e Esperança"},
+    {n:11,days:[71],theme:"Celebração e Novo Começo"}
+  ];
+
+  const introPages=[
+    {page:'welcome',icon:'🌿',label:'Boas-Vindas'},
+    {page:'safety',icon:'🛡️',label:'Nota de Responsabilidade'},
+    {page:'howto',icon:'📋',label:'Como Usar'},
+    {page:'objectives',icon:'🎯',label:'Meus Objetivos'},
+    {page:'preparation',icon:'🌱',label:'Preparação Espiritual'},
+  ];
+  const trackPages=[
+    {page:'overview',icon:'📊',label:'Visão dos 71 Dias'},
+    {page:'habits',icon:'✅',label:'Hábitos Espirituais'},
+    {page:'studies',icon:'📖',label:'Registro de Estudos'},
+    {page:'prayers',icon:'🙏',label:'Lista de Oração'},
+    {page:'answers',icon:'✨',label:'Respostas de Oração'},
+  ];
+  const endPages=[
+    {page:'weekly',icon:'🔄',label:'Revisões Semanais'},
+    {page:'final',icon:'🏁',label:'Revisão Final'},
+    {page:'learnings',icon:'💡',label:'Aprendizados'},
+    {page:'nextsteps',icon:'🚀',label:'Próximos Passos'},
+  ];
+
+  let html=`<div class="nav-sec"><div class="nav-sec-title">Introdução</div>`;
+  introPages.forEach(p=>{
+    html+=`<div class="ni" data-page="${p.page}" onclick="navigate('${p.page}')"><span class="ic">${p.icon}</span>${p.label}</div>`;
+  });
+  html+=`</div><div class="nav-sec"><div class="nav-sec-title">Acompanhamento</div>`;
+  trackPages.forEach(p=>{
+    html+=`<div class="ni" data-page="${p.page}" onclick="navigate('${p.page}')"><span class="ic">${p.icon}</span>${p.label}</div>`;
+  });
+  html+=`</div><div class="nav-sec"><div class="days-toggle" onclick="toggleDays()"><span><span class="ic">📅</span> Dias (1–71)</span><span class="arr">▶</span></div>`;
+  weeks.forEach(wk=>{
+    html+=`<div class="week-group" id="wg${wk.n}">
+      <div class="wg-title">Semana ${wk.n} · ${wk.theme}</div>`;
+    wk.days.forEach(dn=>{
+      const day=D[dn-1];
+      html+=`<div class="di" data-day="${dn}" onclick="navigate('day',${dn})">Dia ${dn} · ${day.t}</div>`;
+    });
+    html+=`</div>`;
+  });
+  html+=`</div><div class="nav-sec"><div class="nav-sec-title">Encerramento</div>`;
+  endPages.forEach(p=>{
+    html+=`<div class="ni" data-page="${p.page}" onclick="navigate('${p.page}')"><span class="ic">${p.icon}</span>${p.label}</div>`;
+  });
+  html+=`</div>`;
+  document.getElementById('nav-links').innerHTML=html;
+}
+
+// ============================================================
+// HELPERS
+// ============================================================
+function field(key,label,icon,rows=3,ph='Escreva aqui...'){
+  const val=g(key)||'';
+  return `<div class="field-grp">
+    <div class="field-lbl"><span>${icon}</span>${label}</div>
+    <textarea data-key="${key}" rows="${rows}" placeholder="${ph}" oninput="s('${key}',this.value)">${val}</textarea>
+  </div>`;
+}
+
+function checkbox(key,label){
+  const on=g(key)===true||g(key)==='true';
+  return `<div class="ck-item${on?' on':''}" onclick="toggleCheck('${key}',this)">
+    <div class="ck-box">${on?'✓':''}</div>
+    <span class="ck-label">${label}</span>
+  </div>`;
+}
+
+function toggleCheck(key,el){
+  const newVal=!(g(key)===true||g(key)==='true');
+  s(key,newVal);
+  el.classList.toggle('on',newVal);
+  el.querySelector('.ck-box').textContent=newVal?'✓':'';
+}
+
+function scaleRow(key,label){
+  const cur=parseInt(g(key))||0;
+  let btns='';
+  for(let i=1;i<=5;i++){
+    btns+=`<button class="sc-btn${cur===i?' sel':''}" onclick="selectScale('${key}',${i},this.parentNode)">${i}</button>`;
+  }
+  return `<div class="scale-row">
+    <span class="scale-name">${label}</span>
+    <div class="scale-btns" data-key="${key}">${btns}</div>
+  </div>`;
+}
+
+function selectScale(key,val,container){
+  s(key,val);
+  container.querySelectorAll('.sc-btn').forEach((b,i)=>b.classList.toggle('sel',i+1===val));
+}
+
+function divider(){return`<div class="div-section"><div class="div-line"></div><div class="div-icon">✦</div><div class="div-line"></div></div>`}
+
+// ============================================================
+// PAGE RENDERERS
+// ============================================================
+function renderCover(){
+  const name=g('user_name')||'';
+  return`<div class="cover">
+    <div class="cover-orn"></div>
+    <div class="cover-label">Planner Devocional</div>
+    <h1 class="cover-title">71 Dias<br><em>com Deus</em></h1>
+    <p class="cover-sub">Consagração · Estudo · Oração · Reflexão</p>
+    <div class="cover-div"><div class="cover-div-line"></div><div class="cover-div-star">✦</div><div class="cover-div-line"></div></div>
+    <div class="cover-badge">
+      <div class="cover-badge-n">71</div>
+      <div class="cover-badge-t">Dias de<br>Transformação</div>
+    </div>
+    <p class="cover-quote">"Porque eu bem sei os pensamentos que tenho a vosso respeito"</p>
+    <p class="cover-quote-ref">Jeremias 29:11</p>
+    <div class="cover-field">
+      <label>Este planner pertence a</label>
+      <input type="text" class="txt-input" placeholder="Seu nome" value="${name}" oninput="s('user_name',this.value)" style="text-align:center">
+    </div>
+    <button class="btn-primary" onclick="navigate('welcome')">Começar minha jornada →</button>
+  </div>`;
+}
+
+function renderWelcome(){
+  return`<div class="page">
+    <div class="pg-head">
+      <div class="pg-eyebrow">Boas-Vindas</div>
+      <h1 class="pg-title">Você está a ponto<br>de começar algo extraordinário.</h1>
+      <p class="pg-intro">Este planner foi criado para acompanhar cada um dos seus 71 dias de consagração, estudo, oração e crescimento espiritual. Ele é o seu espaço seguro para registrar o que Deus está fazendo em você — dia após dia.</p>
+    </div>
+    <div class="card card-gold">
+      <div class="card-title">O que você encontrará aqui</div>
+      <div class="card-text">Ao longo deste material, você terá acesso a páginas diárias com temas, versículos, frases devocionais e campos para anotações; trackers de hábitos espirituais e estudos; espaço para lista de oração e respostas; revisões semanais e uma avaliação final dos 71 dias. Tudo pensado para você crescer de forma organizada, intencional e com leveza.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Uma palavra de encorajamento</div>
+      <div class="card-text">Não existe maneira errada de usar este planner. Ele é seu. Escreva livremente, pule dias quando precisar, volte quando estiver pronto(a). O importante é a jornada, não a perfeição. Deus não está contando seus erros — Ele está olhando para o seu coração.</div>
+    </div>
+    <div class="card card-sage">
+      <div class="card-title">Antes de começar</div>
+      <div class="card-text">Reserve um momento para orar e entregar este período nas mãos de Deus. Peça que Ele guie cada leitura, cada reflexão e cada anotação. Este é o primeiro e mais importante passo de todos os 71 dias.</div>
+    </div>
+    <div style="text-align:center;margin-top:32px">
+      <button class="btn-primary" onclick="navigate('safety')">Continuar →</button>
+    </div>
+  </div>`;
+}
+
+function renderSafety(){
+  return`<div class="page">
+    <div class="pg-head">
+      <div class="pg-eyebrow">Nota Importante</div>
+      <h1 class="pg-title">Responsabilidade e Cuidado</h1>
+    </div>
+    <div class="safety">
+      <div class="safety-title">⚠️ Nota de Saúde e Responsabilidade</div>
+      <p>Este material é exclusivamente voltado para a organização espiritual e devolucional. Não contém orientações médicas, nutricionais ou alimentares de nenhum tipo. Caso seu período de consagração envolva práticas relacionadas à alimentação, saúde física ou qualquer conduta que afete o corpo, <strong>consulte sempre um médico ou profissional de saúde de sua confiança antes de iniciar</strong>. Cuide do seu espírito e do seu corpo com igual responsabilidade.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">O que este material é</div>
+      <div class="card-text">Um planner devocional para organizar oração, estudo bíblico, reflexão espiritual, anotações pessoais e metas de crescimento. Um espaço de encorajamento, graça e jornada com Deus.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">O que este material não é</div>
+      <div class="card-text">Não é um guia médico, nutricional ou de conduta física. Não incentiva privação, culpa, comparação ou qualquer prática que coloque em risco o bem-estar físico ou emocional. Não substitui aconselhamento pastoral, psicológico ou médico.</div>
+    </div>
+    <div class="card card-gold">
+      <div class="card-title">Um lembrete de graça</div>
+      <div class="card-text">Deus não quer que você se machuque para buscá-Lo. Ele te recebe exatamente onde você está. Este período de 71 dias é um convite ao crescimento, não à pressão. Você tem permissão de avançar no seu ritmo.</div>
+    </div>
+    <div style="text-align:center;margin-top:32px">
+      <button class="btn-primary" onclick="navigate('howto')">Entendido, continuar →</button>
+    </div>
+  </div>`;
+}
+
+function renderHowto(){
+  return`<div class="page">
+    <div class="pg-head">
+      <div class="pg-eyebrow">Guia de Uso</div>
+      <h1 class="pg-title">Como usar este planner</h1>
+      <p class="pg-intro">Não é complicado. Siga estes passos e deixe o planner trabalhar por você.</p>
+    </div>
+    <div class="steps-list">
+      <div class="step-item"><div class="step-body"><h4>Defina seus objetivos</h4><p>Antes de começar o Dia 1, preencha a página de Objetivos. Escreva o que espera de Deus nestes 71 dias. Isso vai ancorar toda a sua jornada.</p></div></div>
+      <div class="step-item"><div class="step-body"><h4>Abra cada dia com intenção</h4><p>Ao começar o dia, leia o tema, o versículo e a frase devocional. Deixe que eles preparem seu coração antes de qualquer anotação.</p></div></div>
+      <div class="step-item"><div class="step-body"><h4>Preencha os campos com honestidade</h4><p>Não existe resposta certa. Escreva o que está no seu coração. Os campos são espaços de encontro com Deus, não provas a cumprir.</p></div></div>
+      <div class="step-item"><div class="step-body"><h4>Marque o checklist ao final</h4><p>Ao concluir o dia, marque os itens do checklist. Eles são um registro visual do seu comprometimento — não um julgamento.</p></div></div>
+      <div class="step-item"><div class="step-body"><h4>Faça as revisões semanais</h4><p>A cada semana, acesse a revisão semanal correspondente. Reserve um tempo para refletir sobre o que Deus fez e o que aprendeu.</p></div></div>
+      <div class="step-item"><div class="step-body"><h4>Use o tracker de hábitos</h4><p>Marque diariamente seus hábitos espirituais. Ver o progresso visual é um poderoso motivador para a perseverança.</p></div></div>
+      <div class="step-item"><div class="step-body"><h4>Celebre cada avanço</h4><p>Ao final dos 71 dias, complete a revisão final e escreva seus aprendizados. Cada linha é um marco da sua fé em ação.</p></div></div>
+    </div>
+    <div style="text-align:center;margin-top:32px">
+      <button class="btn-primary" onclick="navigate('objectives')">Definir meus objetivos →</button>
+    </div>
+  </div>`;
+}
+
+function renderObjectives(){
+  return`<div class="page">
+    <div class="pg-head">
+      <div class="pg-eyebrow">Objetivos Pessoais</div>
+      <h1 class="pg-title">O que espero destes<br>71 dias</h1>
+      <p class="pg-intro">Escreva com clareza e fé. Estas palavras serão sua bússola ao longo de toda a jornada.</p>
+    </div>
+    ${field('obj_main','Meu principal objetivo espiritual nestes 71 dias','🎯',3,'O que quero alcançar com Deus neste período?')}
+    ${field('obj_prayer','O que quero transformar na minha vida de oração','🙏',3,'Como desejo que minha oração mude?')}
+    ${field('obj_word','O que quero aprofundar no estudo da Palavra','📖',3,'Quais áreas ou livros da Bíblia quero estudar?')}
+    ${field('obj_character','Uma área de caráter que desejo desenvolver','🌱',3,'Paciência, amor, fé, foco...?')}
+    ${field('obj_surrender','O que preciso entregar a Deus neste período','🕊️',3,'Medos, controles, mágoas, planos...?')}
+    ${field('obj_gift','O que quero oferecer de volta ao Senhor','✨',2,'Como quero servir, contribuir ou honrar a Deus?')}
+    <div class="card card-gold" style="text-align:center;margin-top:8px">
+      <div class="card-title">Uma oração antes de começar</div>
+      <div class="card-text" style="font-style:italic">"Senhor, entrego a Ti estes 71 dias. Que Tua vontade seja feita em mim mais profundamente do que eu seria capaz de pedir ou imaginar."</div>
+    </div>
+    <div style="text-align:center;margin-top:28px">
+      <button class="btn-primary" onclick="navigate('preparation')">Preparar meu coração →</button>
+    </div>
+  </div>`;
+}
+
+function renderPreparation(){
+  return`<div class="page">
+    <div class="pg-head">
+      <div class="pg-eyebrow">Preparação Espiritual</div>
+      <h1 class="pg-title">Preparando o terreno<br>do coração</h1>
+      <p class="pg-intro">Antes de qualquer passo, o coração precisa ser preparado. Responda com honestidade e sem pressa.</p>
+    </div>
+    ${field('prep_moment','Qual é o estado do meu coração agora?','💭',4,'Ansioso, esperançoso, cansado, cheio de fé...?')}
+    ${field('prep_obstacles','O que pode me impedir de perseverar?','⚠️',3,'Identifique possíveis obstáculos antecipadamente')}
+    ${field('prep_support','Quem vai caminhar comigo neste período?','🤝',2,'Um amigo, cônjuge, grupo ou comunidade')}
+    ${field('prep_routine','Qual horário e lugar vou reservar para este planner?','⏰',2,'Ex: Manhãs às 7h no quarto, com café')}
+    ${field('prep_declaration','Minha declaração de fé para estes 71 dias','✍️',4,'Escreva uma declaração pessoal em suas próprias palavras')}
+    <div style="text-align:center;margin-top:28px">
+      <button class="btn-primary" onclick="navigate('overview')">Ver os 71 dias →</button>
+    </div>
+  </div>`;
+}
+
+function renderOverview(){
+  let cells='';
+  for(let i=1;i<=71;i++){
+    const done=isDayDone(i);
+    const cur=currentDay===i&&currentPage==='day';
+    cells+=`<div class="ov-cell${done?' done':''}${cur?' cur':''}" onclick="navigate('day',${i})" title="Dia ${i}: ${D[i-1].t}">${i}</div>`;
+  }
+  const completed=getCompletedDays();
+  return`<div class="page">
+    <div class="pg-head">
+      <div class="pg-eyebrow">Visão Geral</div>
+      <h1 class="pg-title">71 Dias — Panorama Completo</h1>
+      <p class="pg-intro">Clique em qualquer dia para acessá-lo diretamente. Os dias marcados em dourado já foram concluídos.</p>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-n">${completed}</div><div class="stat-lbl">Dias concluídos</div></div>
+      <div class="stat-card"><div class="stat-n">${71-completed}</div><div class="stat-lbl">Dias restantes</div></div>
+      <div class="stat-card"><div class="stat-n">${Math.round(completed/71*100)}%</div><div class="stat-lbl">Progresso geral</div></div>
+    </div>
+    <div class="ov-grid">${cells}</div>
+    <div style="margin-top:20px;display:flex;gap:14px;align-items:center;font-size:12px;color:var(--text-l)">
+      <div style="display:flex;align-items:center;gap:7px"><div style="width:16px;height:16px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.35);border-radius:4px"></div>Concluído</div>
+      <div style="display:flex;align-items:center;gap:7px"><div style="width:16px;height:16px;background:rgba(255,255,255,0.022);border:1px solid rgba(255,255,255,0.06);border-radius:4px"></div>Pendente</div>
+    </div>
+  </div>`;
+}
+
+function renderHabits(){
+  const habits=[
+    {key:'reading',label:'📖 Leitura Bíblica'},
+    {key:'prayer',label:'🙏 Oração'},
+    {key:'journal',label:'✍️ Journaling'},
+    {key:'worship',label:'🎵 Louvor'},
+    {key:'meditation',label:'🌿 Meditação'},
+  ];
+  const page=parseInt(g('habits_page'))||1;
+  const startDay=(page-1)*28+1;
+  const endDay=Math.min(startDay+27,71);
+  let daysHeader='';
+  for(let d=startDay;d<=endDay;d++) daysHeader+=`<th>${d}</th>`;
+  let rows='';
+  habits.forEach(h=>{
+    let cells='';
+    for(let d=startDay;d<=endDay;d++){
+      const on=g(`hab_${h.key}_${d}`)===true||g(`hab_${h.key}_${d}`)==='true';
+      cells+=`<td><div class="hc${on?' on':''}" onclick="toggleHabit('${h.key}',${d},this)">${on?'✓':''}</div></td>`;
+    }
+    rows+=`<tr><td>${h.label}</td>${cells}</tr>`;
+  });
+  const totalPages=Math.ceil(71/28);
+  let pageBtns='';
+  for(let i=1;i<=totalPages;i++){
+    pageBtns+=`<div class="wk-tab${page===i?' on':''}" onclick="s('habits_page',${i});navigate('habits')">Dias ${(i-1)*28+1}–${Math.min(i*28,71)}</div>`;
+  }
+  return`<div class="page">
+    <div class="pg-head">
+      <div class="pg-eyebrow">Tracker</div>
+      <h1 class="pg-title">Hábitos Espirituais</h1>
+      <p class="pg-intro">Marque diariamente seus hábitos espirituais. A consistência é mais valiosa do que a intensidade.</p>
+    </div>
+    <div class="wk-tabs">${pageBtns}</div>
+    <div class="hab-wrap">
+      <table class="hab-table">
+        <thead><tr><th>Hábito</th>${daysHeader}</tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <div class="card card-sage" style="margin-top:24px">
+      <div class="card-title">Sobre hábitos espirituais</div>
+      <div class="card-text">Não busque perfeição — busque consistência. Cada marca nesta tabela é uma semente plantada. A colheita vem com o tempo, pela graça de Deus.</div>
+    </div>
+  </div>`;
+}
+
+function toggleHabit(key,day,el){
+  const k=`hab_${key}_${day}`;
+  const newVal=!(g(k)===true||g(k)==='true');
+  s(k,newVal);
+  el.classList.toggle('on',newVal);
+  el.textContent=newVal?'✓':'';
+}
+
+function renderStudies(){
+  return`<div class="page">
+    <div class="pg-head">
+      <div class="pg-eyebrow">Registro de Estudos</div>
+      <h1 class="pg-title">O que estou estudando</h1>
+      <p class="pg-intro">Use este espaço para registrar livros da Bíblia, devocionals, cursos ou materiais que está estudando ao longo dos 71 dias.</p>
+    </div>
+    ${field('study_current','O que estou estudando atualmente','📖',2,'Livro, tema ou curso')}
+    ${field('study_plan','Meu plano de leitura para os 71 dias','🗓️',4,'Quais livros da Bíblia ou temas vou estudar?')}
+    ${field('study_log','Diário de estudos — registre suas descobertas','✍️',12,'[Dia X] O que estudei e o que aprendi...')}
+    ${field('study_insights','Principais insights dos estudos','💡',6,'Verdades que estão transformando minha forma de ver')}
+    ${field('study_questions','Perguntas que surgiram durante os estudos','❓',4,'Coisas que quero pesquisar mais ou perguntar')}
+  </div>`;
+}
+
+function renderPrayers(){
+  const items=JSON.parse(g('prayer_list')||'[]');
+  let listHtml='';
+  items.forEach((item,i)=>{
+    listHtml+=`<div class="prayer-item${item.answered?' answered':''}" id="pi_${i}">
+      <div class="pr-ck" onclick="togglePrayer(${i})">${item.answered?'✓':''}</div>
+      <div class="pr-text">${item.text}</div>
+      <div class="pr-del" onclick="deletePrayer(${i})">✕</div>
+    </div>`;
+  });
+  return`<div class="page">
+    <div class="pg-head">
+      <div class="pg-eyebrow">Lista de Oração</div>
+      <h1 class="pg-title">Pedidos ao coração de Deus</h1>
+      <p class="pg-intro">Registre seus pedidos. Marque como respondido quando Deus agir. Cada marca é um testemunho.</p>
+    </div>
+    <div class="prayer-add">
+      <input type="text" class="txt-input" id="prayer-input" placeholder="Adicionar pedido de oração..." onkeydown="if(event.key==='Enter')addPrayer()">
+      <button class="btn-add" onclick="addPrayer()">+</button>
+    </div>
+    <div class="prayer-list" id="prayer-list">${listHtml||'<div style="color:var(--text-l);font-size:13px;text-align:center;padding:24px">Seus pedidos aparecerão aqui.</div>'}</div>
+    ${field('prayer_categories','Categorias de intercessão','🌐',4,'Família, amigos, ministério, nação...')}
+  </div>`;
+}
+
+function addPrayer(){
+  const inp=document.getElementById('prayer-input');
+  if(!inp||!inp.value.trim())return;
+  const items=JSON.parse(g('prayer_list')||'[]');
+  items.push({text:inp.value.trim(),answered:false,date:new Date().toLocaleDateString('pt-BR')});
+  s('prayer_list',JSON.stringify(items));
+  inp.value='';
+  navigate('prayers');
+}
+
+function togglePrayer(i){
+  const items=JSON.parse(g('prayer_list')||'[]');
+  if(items[i])items[i].answered=!items[i].answered;
+  s('prayer_list',JSON.stringify(items));
+  navigate('prayers');
+}
+
+function deletePrayer(i){
+  const items=JSON.parse(g('prayer_list')||'[]');
+  items.splice(i,1);
+  s('prayer_list',JSON.stringify(items));
+  navigate('prayers');
+}
+
+function renderAnswers(){
+  return`<div class="page">
+    <div class="pg-head">
+      <div class="pg-eyebrow">Testemunhos</div>
+      <h1 class="pg-title">Respostas de Oração</h1>
+      <p class="pg-intro">Registre aqui os momentos em que Deus respondeu. Estes registros serão combustível de fé nos dias mais desafiadores.</p>
+    </div>
+    ${field('ans_recent','Respostas recentes que recebi','✨',5,'Descreva como Deus respondeu...')}
+    ${field('ans_unexpected','Respostas inesperadas ou surpresas de Deus','🎁',4,'O que você não esperava mas Deus fez?')}
+    ${field('ans_waiting','Pedidos pelos quais ainda estou esperando','⏳',4,'Liste e declare fé sobre eles')}
+    ${field('ans_gratitude','Minha oração de gratidão pelas respostas','🙏',4,'Escreva sua gratidão ao Senhor')}
+    <div class="card card-gold" style="margin-top:8px;text-align:center">
+      <div class="card-text" style="font-style:italic;font-size:16px;font-family:'Cormorant Garamond',serif">"Memória boa de Deus é fundação de fé nova."</div>
+    </div>
+  </div>`;
+}
+
+function renderDay(n){
+  const d=D[n-1];
+  const prev=n>1?n-1:null;
+  const next=n<71?n+1:null;
+  return`<div class="page">
+    <div class="day-hero">
+      <div class="day-num-bg">${d.d}</div>
+      <div class="day-week-badge">Semana ${d.w} · ${d.wt}</div>
+      <h1 class="day-title-main">${d.t}</h1>
+      <div class="verse-card">
+        <span class="verse-ref">📖 ${d.v}</span>
+        <div class="verse-ctx">${d.vc}</div>
+      </div>
+      <blockquote class="dev-phrase">${d.ph}"</blockquote>
+      <div class="obj-card">
+        <div class="obj-label">🎯 Objetivo Espiritual do Dia</div>
+        <div class="obj-text">${d.ob}</div>
+      </div>
+    </div>
+
+    <div class="fields-grid">
+      ${field(`d${n}_study`,'O que vou estudar hoje?','✏️',3,'Livro, tema, versículo...')}
+      ${field(`d${n}_notes`,'Principais anotações','📝',4,'O que mais chamou sua atenção hoje?')}
+      ${field(`d${n}_learning`,'O que Deus está me ensinando?','✨',3,'Verdades, revelações, convicções...')}
+      ${field(`d${n}_prayer`,'Minha oração de hoje','🙏',4,'Escreva sua oração com liberdade')}
+      ${field(`d${n}_application`,'Aplicação prática','🌱',3,'Como vou viver o que aprendi hoje?')}
+    </div>
+
+    ${divider()}
+
+    <div class="sec-head"><h3>Checklist do Dia</h3><span class="sec-badge">Marque ao concluir</span></div>
+    <div class="checklist">
+      ${checkbox(`d${n}_ck_reading`,'📖 Leitura feita')}
+      ${checkbox(`d${n}_ck_prayer`,'🙏 Oração feita')}
+      ${checkbox(`d${n}_ck_study`,'📚 Estudo concluído')}
+      ${checkbox(`d${n}_ck_reflection`,'💭 Reflexão registrada')}
+      ${checkbox(`d${n}_ck_gratitude`,'🌟 Gratidão anotada')}
+    </div>
+
+    ${divider()}
+
+    <div class="sec-head"><h3>Escala de Reflexão</h3><span class="sec-badge">1 a 5</span></div>
+    <div class="scales-grid">
+      ${scaleRow(`d${n}_sc_focus`,'🎯 Foco do dia')}
+      ${scaleRow(`d${n}_sc_peace`,'🕊️ Paz interior')}
+      ${scaleRow(`d${n}_sc_clarity`,'🌟 Clareza espiritual')}
+    </div>
+
+    ${divider()}
+
+    ${field(`d${n}_free`,'Espaço livre para anotações','📓',6,'Escreva livremente — pensamentos, insights, orações espontâneas...')}
+
+    <div class="day-nav">
+      <button class="day-nav-btn" onclick="navigate('day',${prev})" ${!prev?'disabled':''}>← Dia ${prev||''}</button>
+      <span class="day-nav-ctr">Dia ${n} de 71</span>
+      <button class="day-nav-btn" onclick="navigate('day',${next})" ${!next?'disabled':''}>Dia ${next||''} →</button>
+    </div>
+  </div>`;
+}
+
+function renderWeekly(){
+  const weekData=[
+    {n:1,days:"1–7",theme:"Preparação e Rendição",q:"Como foi o processo de rendição nesta semana?"},
+    {n:2,days:"8–14",theme:"Fé e Confiança",q:"Em que momento sua fé foi mais testada e o que aprendeu?"},
+    {n:3,days:"15–21",theme:"Oração Profunda",q:"Como a sua vida de oração mudou nesta semana?"},
+    {n:4,days:"22–28",theme:"A Palavra de Deus",q:"Qual passagem da Palavra mais impactou você esta semana?"},
+    {n:5,days:"29–35",theme:"Identidade em Cristo",q:"Que aspecto da sua identidade em Cristo ficou mais claro?"},
+    {n:6,days:"36–42",theme:"Graça e Perdão",q:"Houve algum perdão que precisou conceder ou receber esta semana?"},
+    {n:7,days:"43–49",theme:"Propósito e Chamado",q:"O que Deus revelou sobre o seu propósito nestes dias?"},
+    {n:8,days:"50–56",theme:"Renovação da Mente",q:"Qual padrão de pensamento foi mais renovado nesta semana?"},
+    {n:9,days:"57–63",theme:"Amor e Comunidade",q:"Como o amor de Cristo se expressou através de você esta semana?"},
+    {n:10,days:"64–70",theme:"Perseverança e Esperança",q:"O que sustentou sua esperança nos momentos mais difíceis?"},
+    {n:11,days:"71",theme:"Celebração",q:"O que você celebra neste encerramento?"}
+  ];
+  const tabs=weekData.map(wk=>`<div class="wk-tab${currentWeek===wk.n?' on':''}" onclick="currentWeek=${wk.n};navigate('weekly',${wk.n})">Semana ${wk.n}</div>`).join('');
+  const wk=weekData[currentWeek-1]||weekData[0];
+  const wn=wk.n;
+  return`<div class="page">
+    <div class="pg-head">
+      <div class="pg-eyebrow">Revisão Semanal</div>
+      <h1 class="pg-title">Refletindo com Deus</h1>
+    </div>
+    <div class="wk-tabs">${tabs}</div>
+    <div class="wk-hero">
+      <h2>Semana ${wn} · ${wk.theme}</h2>
+      <p>Dias ${wk.days} · Tire um tempo para olhar para trás com gratidão</p>
+    </div>
+    ${field(`wk${wn}_main`,wk.q,'🌿',4,'Sua resposta honesta...')}
+    ${field(`wk${wn}_victories`,'Vitórias e avanços desta semana','🏆',3,'O que Deus fez em você?')}
+    ${field(`wk${wn}_challenges`,'Desafios enfrentados','⛰️',3,'Onde você lutou ou vacilou?')}
+    ${field(`wk${wn}_verse`,'Versículo que marcou esta semana','📖',2,'Referência e por que tocou seu coração')}
+    ${field(`wk${wn}_next`,'Intenção para a próxima semana','🎯',3,'O que quero priorizar na semana seguinte?')}
+    ${field(`wk${wn}_gratitude`,'Gratidão da semana','🌟',3,'Por que você é grato(a) a Deus esta semana?')}
+  </div>`;
+}
+
+function renderFinal(){
+  return`<div class="page">
+    <div class="pg-head">
+      <div class="pg-eyebrow">Revisão Final</div>
+      <h1 class="pg-title">71 Dias — Olhando para trás<br>com gratidão</h1>
+      <p class="pg-intro">Você chegou. Celebre este momento. Responda com a profundidade que estes dias merecem.</p>
+    </div>
+    <div class="highlight-box">
+      <h2>Parabéns por chegar até aqui.</h2>
+      <p>Cada dia registrado é um ato de fé. Cada oração escrita é um encontro com Deus. Esta página é o seu altar de gratidão.</p>
+    </div>
+    ${field('fin_transformation','Como você era no Dia 1 versus como está agora?','🦋',5,'Descreva a transformação que aconteceu')}
+    ${field('fin_greatest','Qual foi o maior aprendizado de todo este período?','💡',4,'A verdade que mudou tudo')}
+    ${field('fin_answered','Orações respondidas que você quer celebrar','✨',4,'Registre os testemunhos')}
+    ${field('fin_word','A palavra ou versículo que define estes 71 dias','📖',3,'O que ficou gravado no coração')}
+    ${field('fin_letter','Uma carta para si mesmo(a) no início deste período','✉️',8,'O que você diria ao eu do Dia 1?')}
+    ${field('fin_gratitude','Minha oração de gratidão ao Senhor','🙏',6,'Escreva de coração')}
+    <div class="orn-text">✦ · ✦ · ✦</div>
+    <div class="card card-gold" style="text-align:center">
+      <div class="card-text" style="font-size:17px;font-style:italic;font-family:'Cormorant Garamond',serif">"Eis que faço novas as coisas."<br><span style="font-size:12px;color:var(--text-l)">Isaías 43:19</span></div>
+    </div>
+  </div>`;
+}
+
+function renderLearnings(){
+  return`<div class="page">
+    <div class="pg-head">
+      <div class="pg-eyebrow">Síntese</div>
+      <h1 class="pg-title">Os grandes aprendizados<br>desta jornada</h1>
+    </div>
+    ${field('learn_faith','O que aprendi sobre Deus','🌟',4,'Quem Ele revelou ser para você neste período?')}
+    ${field('learn_self','O que aprendi sobre mim mesmo(a)','🪞',4,'Descobertas sobre seu coração, seus limites, sua fé')}
+    ${field('learn_prayer','O que aprendi sobre oração','🙏',3,'Como sua compreensão de oração mudou?')}
+    ${field('learn_word','O que aprendi sobre a Palavra de Deus','📖',3,'Como a Bíblia falou mais claro?')}
+    ${field('learn_identity','O que aprendi sobre minha identidade em Cristo','👑',3,'Verdades sobre quem você é')}
+    ${field('learn_community','O que aprendi sobre comunidade e amor','🤝',3,'Sobre relacionamentos e servir')}
+    ${field('learn_phrases','Minhas frases favoritas deste planner','💬',4,'As frases que quero guardar para sempre')}
+    ${field('learn_top3','Meus 3 maiores aprendizados — resumidos','🏅',4,'Se tivesse que guardar só três coisas...')}
+  </div>`;
+}
+
+function renderNextSteps(){
+  return`<div class="page">
+    <div class="pg-head">
+      <div class="pg-eyebrow">Próxima Temporada</div>
+      <h1 class="pg-title">Para além dos 71 dias</h1>
+      <p class="pg-intro">Esta jornada não termina aqui. Ela é a fundação para o que vem a seguir. Planeje com fé e intenção.</p>
+    </div>
+    ${field('next_habits','Hábitos espirituais que quero manter','✅',4,'O que vai continuar na sua rotina?')}
+    ${field('next_goals','Novas metas espirituais para os próximos meses','🎯',4,'Onde Deus está te chamando a crescer agora?')}
+    ${field('next_commitments','Compromissos que quero honrar','🤝',3,'Com Deus, com a comunidade, com você mesmo')}
+    ${field('next_serve','Como quero servir e influenciar ao redor','🌱',3,'De que forma vai levar o que aprendeu para outros?')}
+    ${field('next_prayer','Minha oração para a próxima temporada','🙏',5,'Declare o que deseja e o que entrega a Deus')}
+    <div class="highlight-box" style="margin-top:28px">
+      <h2>O caminho continua.</h2>
+      <p>Você não é mais a mesma pessoa que começou no Dia 1. Leve isso com você. O mesmo Deus que te trouxe até aqui já está na próxima etapa, esperando por você.</p>
+    </div>
+    <div class="orn-text">✦ · ✦ · ✦</div>
+    <div style="text-align:center;margin-top:24px">
+      <button class="btn-primary" onclick="navigate('cover')">Voltar ao início ↩</button>
+    </div>
+  </div>`;
+}
+
+// ============================================================
+// MAIN RENDER
+// ============================================================
+function render(){
+  const root=document.getElementById('app-root');
+  let html='';
+  switch(currentPage){
+    case 'cover':       html=renderCover();break;
+    case 'welcome':     html=renderWelcome();break;
+    case 'safety':      html=renderSafety();break;
+    case 'howto':       html=renderHowto();break;
+    case 'objectives':  html=renderObjectives();break;
+    case 'preparation': html=renderPreparation();break;
+    case 'overview':    html=renderOverview();break;
+    case 'habits':      html=renderHabits();break;
+    case 'studies':     html=renderStudies();break;
+    case 'prayers':     html=renderPrayers();break;
+    case 'answers':     html=renderAnswers();break;
+    case 'day':         html=renderDay(currentDay);break;
+    case 'weekly':      html=renderWeekly();break;
+    case 'final':       html=renderFinal();break;
+    case 'learnings':   html=renderLearnings();break;
+    case 'nextsteps':   html=renderNextSteps();break;
+    default:            html=renderCover();
+  }
+  root.innerHTML=html;
+  updateProgress();
+}
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded',()=>{
+  loadState();
+  buildSidebar();
+  render();
+  updateNav();
+  updateProgress();
+
+  document.getElementById('overlay').addEventListener('click',closeSidebar);
+
+  function checkWidth(){
+    const sb=document.getElementById('sidebar');
+    const main=document.getElementById('main');
+    if(window.innerWidth<=768){
+      sb.classList.add('closed');
+      sb.classList.remove('open');
+      main.classList.add('full');
+    } else {
+      sb.classList.remove('closed');
+      sb.classList.remove('open');
+      main.classList.remove('full');
+      document.getElementById('overlay').classList.remove('on');
+    }
+  }
+  checkWidth();
+  window.addEventListener('resize',checkWidth);
+});
+</script>
+</body>
+</html>
